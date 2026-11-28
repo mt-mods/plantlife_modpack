@@ -73,29 +73,83 @@ abstract_woodsoils.place_soil = function(pos)
 	end
 end
 
-biome_lib.register_on_generate({
-    surface = {
-		"group:tree",
-		"ferns:fern_03",
-		"ferns:fern_02",
-		"ferns:fern_01"
-	},
-    max_count = 1000,
-    rarity = 1,
-    min_elevation = 1,
-	max_elevation = 40,
-	near_nodes = {"group:tree","ferns:fern_03","ferns:fern_02","ferns:fern_01"},
+local scans = {}
+local function register_scan(def)
+	scans[#scans + 1] = def
+end
+
+local function filter_known(list)
+	local known = {}
+	for _, name in ipairs(list) do
+		if name:find("^group:") or minetest.registered_nodes[name] or minetest.registered_aliases[name] then
+			known[#known + 1] = name
+		end
+	end
+	return known
+end
+
+local function check_surroundings(pos, def)
+	if not def.near_nodes then
+		return true
+	end
+	local size, vertical = def.near_nodes_size, def.near_nodes_vertical
+	local found = minetest.find_nodes_in_area(
+		vector.offset(pos, -size, -vertical, -size),
+		vector.offset(pos, size, vertical, size),
+		def.near_nodes
+	)
+	return #found >= def.near_nodes_count
+end
+
+minetest.register_on_mods_loaded(function()
+	for _, def in ipairs(scans) do
+		def.nodes = filter_known(def.nodes)
+	end
+end)
+
+minetest.register_on_generated(function(minp, maxp)
+	for _, def in ipairs(scans) do
+		local y_min = math.max(minp.y, def.y_min)
+		local y_max = math.min(maxp.y, def.y_max)
+		if y_max >= y_min and #def.nodes > 0 then
+			local positions = minetest.find_nodes_in_area(
+				{x = minp.x, y = y_min, z = minp.z},
+				{x = maxp.x, y = y_max, z = maxp.z},
+				def.nodes
+			)
+			local count = #positions
+			local mapblocks = math.ceil((maxp.x - minp.x + 1) / 16)
+				* math.ceil((y_max - y_min + 1) / 16)
+				* math.ceil((maxp.z - minp.z + 1) / 16)
+			local attempts = math.min(count, math.ceil(def.max_count / 25) * mapblocks)
+			for i = 1, attempts do
+				local j = math.random(i, count)
+				positions[i], positions[j] = positions[j], positions[i]
+				local pos = positions[i]
+				if math.random() < def.chance and check_surroundings(pos, def) then
+					abstract_woodsoils.place_soil(pos)
+				end
+			end
+		end
+	end
+end)
+
+local tree_and_fern_nodes = {"group:tree", "default:fern_1", "default:fern_2", "default:fern_3"}
+
+register_scan({
+	nodes = tree_and_fern_nodes,
+	max_count = 1000,
+	chance = 0.99,
+	y_min = 1,
+	y_max = 40,
+	near_nodes = tree_and_fern_nodes,
 	near_nodes_size = 5,
 	near_nodes_vertical = 1,
 	near_nodes_count = 4,
-    plantlife_limit = -1,
-    check_air = false,
-  },
-  "abstract_woodsoils.place_soil"
-)
+})
 
-biome_lib.register_on_generate({
-    surface = {
+register_scan({
+	nodes = {
 		"moretrees:apple_tree_sapling_ongen",
 		"moretrees:beech_sapling_ongen",
 		"moretrees:birch_sapling_ongen",
@@ -108,15 +162,11 @@ biome_lib.register_on_generate({
 		"moretrees:spruce_sapling_ongen",
 		"moretrees:willow_sapling_ongen"
 	},
-    max_count = 1000,
-    rarity = 2,
-    min_elevation = 1,
-	max_elevation = 40,
-	plantlife_limit = -0.9,
-    check_air = false,
-  },
-  "abstract_woodsoils.place_soil"
-)
+	max_count = 1000,
+	chance = 0.98,
+	y_min = 1,
+	y_max = 40,
+})
 
 minetest.register_abm({
 	nodenames = {"default:papyrus"},

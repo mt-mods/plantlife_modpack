@@ -1,6 +1,117 @@
 -- Code by Mossmanikin, Neuromancer, and others
 
 -----------------------------------------------------------------------------------------------
+-- SPAWNING HELPERS
+-----------------------------------------------------------------------------------------------
+
+local tree_and_fern_nodes = {"group:tree", "default:fern_1", "default:fern_2", "default:fern_3"}
+
+local function check_surroundings(pos, def)
+	if def.avoid_nodes and minetest.find_node_near(pos, def.avoid_radius, def.avoid_nodes) then
+		return false
+	end
+	if def.near_nodes then
+		local size, vertical = def.near_nodes_size, def.near_nodes_vertical
+		local found = minetest.find_nodes_in_area(
+			vector.offset(pos, -size, -vertical, -size),
+			vector.offset(pos, size, vertical, size),
+			def.near_nodes
+		)
+		if #found < def.near_nodes_count then
+			return false
+		end
+	end
+	return true
+end
+
+local decorations = {}
+local function register_decoration(name, def, func)
+	minetest.register_decoration({
+		name = "trunks:" .. name,
+		deco_type = "simple",
+		decoration = {"air"},
+		place_on = def.place_on,
+		fill_ratio = def.fill_ratio,
+		y_min = def.y_min,
+		y_max = def.y_max,
+		flags = def.flags or "all_floors",
+	})
+	def.name = "trunks:" .. name
+	def.func = func
+	decorations[#decorations + 1] = def
+end
+
+local scans = {}
+local function register_scan(def, func)
+	def.func = func
+	scans[#scans + 1] = def
+end
+
+local function filter_known(list)
+	local known = {}
+	for _, name in ipairs(list) do
+		if name:find("^group:") or minetest.registered_nodes[name] or minetest.registered_aliases[name] then
+			known[#known + 1] = name
+		end
+	end
+	return known
+end
+
+minetest.register_on_mods_loaded(function()
+	local ids = {}
+	for _, def in ipairs(decorations) do
+		def.id = minetest.get_decoration_id(def.name)
+		if def.id then
+			ids[#ids + 1] = def.id
+		end
+	end
+	minetest.set_gen_notify("decoration", ids)
+
+	for _, def in ipairs(scans) do
+		def.nodes = filter_known(def.nodes)
+	end
+end)
+
+minetest.register_on_generated(function(minp, maxp)
+	local g = minetest.get_mapgen_object("gennotify")
+	for _, def in ipairs(decorations) do
+		local deco_locations = def.id and g["decoration#" .. def.id]
+		if deco_locations then
+			for _, pos in ipairs(deco_locations) do
+				if check_surroundings(pos, def) then
+					def.func(pos)
+				end
+			end
+		end
+	end
+
+	for _, def in ipairs(scans) do
+		local y_min = math.max(minp.y, def.y_min)
+		local y_max = math.min(maxp.y, def.y_max)
+		if y_max >= y_min and #def.nodes > 0 then
+			local positions = minetest.find_nodes_in_area(
+				{x = minp.x, y = y_min, z = minp.z},
+				{x = maxp.x, y = y_max, z = maxp.z},
+				def.nodes
+			)
+			local count = #positions
+			local mapblocks = math.ceil((maxp.x - minp.x + 1) / 16)
+				* math.ceil((y_max - y_min + 1) / 16)
+				* math.ceil((maxp.z - minp.z + 1) / 16)
+			local attempts = math.min(count, math.ceil(def.max_count / 25) * mapblocks)
+			for i = 1, attempts do
+				local j = math.random(i, count)
+				positions[i], positions[j] = positions[j], positions[i]
+				local pos = positions[i]
+				if math.random() < def.chance and check_surroundings(pos, def) then
+					def.func(pos)
+				end
+			end
+		end
+	end
+end)
+
+-----------------------------------------------------------------------------------------------
 -- TWiGS
 -----------------------------------------------------------------------------------------------
 
@@ -148,35 +259,28 @@ abstract_trunks.place_twig = function(pos)
 	end
 end
 
-biome_lib.register_on_generate({
-    surface = {"default:dirt_with_grass"},
-    max_count = 640,
-    rarity = 66,
-    min_elevation = 1,
-	max_elevation = 40,
-	near_nodes = {"group:tree","ferns:fern_03","ferns:fern_02","ferns:fern_01"},
+register_decoration("twigs", {
+	place_on = {"default:dirt_with_grass"},
+	fill_ratio = 0.035,
+	y_min = 1,
+	y_max = 40,
+	near_nodes = tree_and_fern_nodes,
 	near_nodes_size = 3,
 	near_nodes_vertical = 1,
 	near_nodes_count = 1,
-    plantlife_limit = -0.9,
-  },
-  abstract_trunks.place_twig
-)
+}, abstract_trunks.place_twig)
 
-biome_lib.register_on_generate({
-    surface = {"default:water_source"},
-    max_count = 320,
-    rarity = 33,
-    min_elevation = 1,
-	max_elevation = 40,
+register_decoration("twigs_water", {
+	place_on = {"default:water_source"},
+	fill_ratio = 0.035,
+	y_min = 1,
+	y_max = 40,
+	flags = "liquid_surface",
 	near_nodes = {"group:tree"},
 	near_nodes_size = 3,
 	near_nodes_vertical = 1,
 	near_nodes_count = 1,
-    plantlife_limit = -0.9,
-  },
-  abstract_trunks.place_twig
-)
+}, abstract_trunks.place_twig)
 
 -----------------------------------------------------------------------------------------------
 -- TRuNKS
@@ -313,22 +417,18 @@ abstract_trunks.place_trunk = function(pos)
 	end
 end
 
-biome_lib.register_on_generate({
-    surface = {"default:dirt_with_grass"},
-    max_count = 320, -- 320,
-    rarity = 99, -- 99,
-    min_elevation = 1,
-	max_elevation = 40,
+register_decoration("trunks", {
+	place_on = {"default:dirt_with_grass"},
+	fill_ratio = 0.001,
+	y_min = 1,
+	y_max = 40,
 	avoid_nodes = {"group:tree"},
 	avoid_radius = 1,
-	near_nodes = {"group:tree","ferns:fern_03","ferns:fern_02","ferns:fern_01"},
+	near_nodes = tree_and_fern_nodes,
 	near_nodes_size = 3,
 	near_nodes_vertical = 1,
 	near_nodes_count = 1,
-    plantlife_limit = -0.9,
-  },
-  abstract_trunks.place_trunk
-)
+}, abstract_trunks.place_trunk)
 
 -----------------------------------------------------------------------------------------------
 -- MoSS & FuNGuS -- on ground
@@ -346,25 +446,16 @@ abstract_trunks.grow_moss_on_ground = function(pos)
 
 end
 
-biome_lib.register_on_generate({
-    surface = {"default:dirt_with_grass"},
-    max_count = 400,
-    rarity = 79,
-    min_elevation = 1,
-	max_elevation = 40,
-	near_nodes = {
-		"group:tree",
-		"ferns:fern_03",
-		"ferns:fern_02",
-		"ferns:fern_01"
-	},
+register_decoration("moss_ground", {
+	place_on = {"default:dirt_with_grass"},
+	fill_ratio = 0.013,
+	y_min = 1,
+	y_max = 40,
+	near_nodes = tree_and_fern_nodes,
 	near_nodes_size = 2,
 	near_nodes_vertical = 1,
 	near_nodes_count = 1,
-    plantlife_limit = -0.9,
-  },
-  abstract_trunks.grow_moss_on_ground
-)
+}, abstract_trunks.grow_moss_on_ground)
 
 -----------------------------------------------------------------------------------------------
 -- MoSS & FuNGuS -- on trunks
@@ -425,8 +516,8 @@ abstract_trunks.grow_moss_on_trunk = function(pos)
 	--end
 end
 
-biome_lib.register_on_generate({
-    surface = {
+register_scan({
+	nodes = {
 		"default:tree",
 		"default:jungletree",
 		"default:pine_tree",
@@ -446,15 +537,11 @@ biome_lib.register_on_generate({
 		"moretrees:willow_trunk",
 		"default:mossycobble"
 	},
-    max_count = 640,
-    rarity = 24,
-    min_elevation = 1,
-	max_elevation = 40,
-    plantlife_limit = -0.9,
-	check_air = false,
-  },
-  "abstract_trunks.grow_moss_on_trunk"
-)
+	max_count = 640,
+	chance = 0.76,
+	y_min = 1,
+	y_max = 40,
+}, abstract_trunks.grow_moss_on_trunk)
 
 -----------------------------------------------------------------------------------------------
 -- RooTS
@@ -493,18 +580,14 @@ abstract_trunks.grow_roots = function(pos)
 	end
 end
 
-biome_lib.register_on_generate({
-    surface = {"group:tree"},
-    max_count = 1000,
-    rarity = 1,
-    min_elevation = 1,
-	max_elevation = 40,
+register_scan({
+	nodes = {"group:tree"},
+	max_count = 1000,
+	chance = 0.99,
+	y_min = 1,
+	y_max = 40,
 	near_nodes = {"default:dirt_with_grass"},
 	near_nodes_size = 1,
 	near_nodes_vertical = 1,
 	near_nodes_count = 1,
-    plantlife_limit = -1,
-    check_air = false,
-  },
-  "abstract_trunks.grow_roots"
-)
+}, abstract_trunks.grow_roots)
