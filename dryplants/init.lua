@@ -1,14 +1,14 @@
 -- support for i18n
-local S = minetest.get_translator("dryplants")
+local S = core.get_translator("dryplants")
 
 abstract_dryplants = {}
 
-dofile(minetest.get_modpath("dryplants").."/crafting.lua")
-dofile(minetest.get_modpath("dryplants").."/reed.lua")
+dofile(core.get_modpath("dryplants").."/crafting.lua")
+dofile(core.get_modpath("dryplants").."/reed.lua")
 
-dofile(minetest.get_modpath("dryplants").."/reedmace.lua")
-dofile(minetest.get_modpath("dryplants").."/juncus.lua")
-dofile(minetest.get_modpath("dryplants").."/moregrass.lua")
+dofile(core.get_modpath("dryplants").."/reedmace.lua")
+dofile(core.get_modpath("dryplants").."/juncus.lua")
+dofile(core.get_modpath("dryplants").."/moregrass.lua")
 
 --dofile(minetest.get_modpath("dryplants").."/meadowvariation.lua")
 
@@ -19,18 +19,18 @@ local function sickle_can_break(pos, deff, player)
 	local def = ItemStack({name=deff.name}):get_definition()
 
 	if not def.diggable or (def.can_dig and not def.can_dig(pos,player)) then
-		minetest.log("info", player:get_player_name() .. " tried to sickle "
+		core.log("info", player:get_player_name() .. " tried to sickle "
 		.. def.name .. " which is not diggable "
-		.. minetest.pos_to_string(pos))
+		.. core.pos_to_string(pos))
 		return
 	end
 
-	if minetest.is_protected(pos, player:get_player_name()) then
-		minetest.log("action", player:get_player_name()
+	if core.is_protected(pos, player:get_player_name()) then
+		core.log("action", player:get_player_name()
 			.. " tried to sickle " .. def.name
 			.. " at protected position "
-			.. minetest.pos_to_string(pos))
-		minetest.record_protection_violation(pos, player:get_player_name())
+			.. core.pos_to_string(pos))
+		core.record_protection_violation(pos, player:get_player_name())
 		return
 	end
 
@@ -47,15 +47,15 @@ local function sickle_on_use(itemstack, user, pointed_thing, uses)
 		return
 	end
 
-	local under = minetest.get_node(pt.under)
+	local under = core.get_node(pt.under)
 	local above_pos = {x=pt.under.x, y=pt.under.y+1, z=pt.under.z}
-	local above = minetest.get_node(above_pos)
+	local above = core.get_node(above_pos)
 
 	-- return if any of the nodes is not registered
-	if not minetest.registered_nodes[under.name] then
+	if not core.registered_nodes[under.name] then
 		return
 	end
-	if not minetest.registered_nodes[above.name] then
+	if not core.registered_nodes[above.name] then
 		return
 	end
 
@@ -63,29 +63,29 @@ local function sickle_on_use(itemstack, user, pointed_thing, uses)
 		return
 	end
 	-- check if something that can be cut using fine tools
-	if minetest.get_item_group(under.name, "snappy") > 0 then
+	if core.get_item_group(under.name, "snappy") > 0 then
 		-- check if flora but no flower
-		if minetest.get_item_group(under.name, "flora") == 1 and minetest.get_item_group(under.name, "flower") == 0 then
+		if core.get_item_group(under.name, "flora") == 1 and core.get_item_group(under.name, "flower") == 0 then
 			-- turn the node into cut grass, wear out item and play sound
-			minetest.swap_node(pt.under, {name="dryplants:grass"})
+			core.swap_node(pt.under, {name="dryplants:grass"})
 		else -- otherwise dig the node
-			if not minetest.node_dig(pt.under, under, user) then
+			if not core.node_dig(pt.under, under, user) then
 				return
 			end
 		end
-		minetest.sound_play("default_dig_crumbly", {
+		core.sound_play("default_dig_crumbly", {
 			pos = pt.under,
 			gain = 0.5,
 		})
 		itemstack:add_wear(65535/(uses-1))
 		return itemstack
 	elseif string.find(under.name, "default:dirt_with_grass") then
-		if minetest.is_protected(above_pos, user:get_player_name()) or above.name ~= "air" then
+		if core.is_protected(above_pos, user:get_player_name()) or above.name ~= "air" then
 			return
 		end
-		minetest.swap_node(pt.under, {name="dryplants:grass_short"})
-		minetest.swap_node(above_pos, {name="dryplants:grass"})
-		minetest.sound_play("default_dig_crumbly", {
+		core.swap_node(pt.under, {name="dryplants:grass_short"})
+		core.swap_node(above_pos, {name="dryplants:grass"})
+		core.sound_play("default_dig_crumbly", {
 			pos = pt.under,
 			gain = 0.5,
 		})
@@ -94,7 +94,7 @@ local function sickle_on_use(itemstack, user, pointed_thing, uses)
 	end
 end
 -- the tool
-minetest.register_tool("dryplants:sickle", {
+core.register_tool("dryplants:sickle", {
 	description = S("Sickle"),
 	inventory_image = "dryplants_sickle.png",
 	on_use = function(itemstack, user, pointed_thing)
@@ -105,7 +105,7 @@ minetest.register_tool("dryplants:sickle", {
 -----------------------------------------------------------------------------------------------
 -- Cut Grass
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:grass", {
+core.register_node("dryplants:grass", {
 	description = S("Cut Grass"),
 	inventory_image = "dryplants_grass.png",
 	wield_image = "dryplants_grass.png",
@@ -126,19 +126,19 @@ minetest.register_node("dryplants:grass", {
 -----------------------------------------------------------------------------------------------
 -- Cut Grass becomes Hay over time
 -----------------------------------------------------------------------------------------------
-minetest.register_abm({
+core.register_abm({
 	nodenames = {"dryplants:grass"},
 	interval = 3600, --1200, -- 20 minutes: a minetest-day/night-cycle
 	chance = 1,
 	action = function(pos)
-		minetest.swap_node(pos, {name="dryplants:hay"})
+		core.swap_node(pos, {name="dryplants:hay"})
 	end,
 })
 
 -----------------------------------------------------------------------------------------------
 -- Hay
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:hay", {
+core.register_node("dryplants:hay", {
 	description = S("Hay"),
 	inventory_image = "dryplants_hay.png",
 	wield_image = "dryplants_hay.png",
@@ -159,7 +159,7 @@ minetest.register_node("dryplants:hay", {
 -----------------------------------------------------------------------------------------------
 -- Short Grass
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:grass_short", {
+core.register_node("dryplants:grass_short", {
 	description = S("Short Grass"),
 	tiles = {"default_grass.png^dryplants_grass_short.png", "default_dirt.png", "default_dirt.png^default_grass_side.png^dryplants_grass_short_side.png"},
 	is_ground_content = true,
@@ -173,15 +173,15 @@ minetest.register_node("dryplants:grass_short", {
 -----------------------------------------------------------------------------------------------
 -- Short Grass becomes Dirt with Grass over time
 -----------------------------------------------------------------------------------------------
-minetest.register_abm({
+core.register_abm({
 	nodenames = {"dryplants:grass_short"},
 	interval = 1200, --1200, -- 20 minutes: a minetest-day/night-cycle
 	chance = 100/1200,
 	action = function(pos)
 		-- Only become dirt with grass if no cut grass or hay lies on top
-		local above = minetest.get_node({x=pos.x, y=pos.y+1, z=pos.z})
+		local above = core.get_node({x=pos.x, y=pos.y+1, z=pos.z})
 		if above.name ~= "dryplants:grass" and above.name ~= "dryplants:hay" then
-			minetest.swap_node(pos, {name="default:dirt_with_grass"})
+			core.swap_node(pos, {name="default:dirt_with_grass"})
 		end
 	end,
 })

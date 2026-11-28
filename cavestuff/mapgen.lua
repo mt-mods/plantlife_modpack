@@ -1,6 +1,6 @@
 --Map Generation Stuff
 
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {
 		"cavestuff:pebble_1",
 		"cavestuff:pebble_2"
@@ -33,7 +33,7 @@ minetest.register_decoration({
 	y_max = 48
 })
 
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {
 		"cavestuff:desert_pebble_1",
 		"cavestuff:desert_pebble_2"

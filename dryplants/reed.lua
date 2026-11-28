@@ -6,18 +6,18 @@
 -- Dependencies:			default
 -----------------------------------------------------------------------------------------------
 -- support for i18n
-local S = minetest.get_translator("dryplants")
+local S = core.get_translator("dryplants")
 
-minetest.register_alias("stairs:stair_wetreed",				"dryplants:wetreed_roof")
-minetest.register_alias("stairs:slab_wetreed",				"dryplants:wetreed_slab")
-minetest.register_alias("stairs:stair_reed",				"dryplants:reed_roof")
-minetest.register_alias("stairs:slab_reed",					"dryplants:reed_slab")
+core.register_alias("stairs:stair_wetreed",				"dryplants:wetreed_roof")
+core.register_alias("stairs:slab_wetreed",				"dryplants:wetreed_slab")
+core.register_alias("stairs:stair_reed",				"dryplants:reed_roof")
+core.register_alias("stairs:slab_reed",					"dryplants:reed_slab")
 
 
 -----------------------------------------------------------------------------------------------
 -- Wet Reed
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:wetreed", {
+core.register_node("dryplants:wetreed", {
 	description = S("Wet Reed"),
 	paramtype = "light",
 	paramtype2 = "facedir",
@@ -29,7 +29,7 @@ minetest.register_node("dryplants:wetreed", {
 -----------------------------------------------------------------------------------------------
 -- Wet Reed Slab
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:wetreed_slab", {
+core.register_node("dryplants:wetreed_slab", {
 	description = S("Wet Reed Slab"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -51,7 +51,7 @@ minetest.register_node("dryplants:wetreed_slab", {
 -----------------------------------------------------------------------------------------------
 -- Wet Reed Roof
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:wetreed_roof", {
+core.register_node("dryplants:wetreed_roof", {
 	description = S("Wet Reed Roof"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -90,23 +90,23 @@ for i in pairs(CoRNeR) do
 	local corner = "dryplants:"..MaTeRiaL.."_roof_corner"
 	local corner_2 = "dryplants:"..MaTeRiaL.."_roof_corner_2"
 
-	minetest.register_abm({
+	core.register_abm({
 		nodenames = {roof},
 		interval = 1,
 		chance = 1,
 		action = function(pos)
 
-			local node_east =			minetest.get_node({x=pos.x+1, y=pos.y, z=pos.z  })
-			local node_west =			minetest.get_node({x=pos.x-1, y=pos.y, z=pos.z  })
-			local node_north =			minetest.get_node({x=pos.x,   y=pos.y, z=pos.z+1})
-			local node_south =			minetest.get_node({x=pos.x,   y=pos.y, z=pos.z-1})
+			local node_east =			core.get_node({x=pos.x+1, y=pos.y, z=pos.z  })
+			local node_west =			core.get_node({x=pos.x-1, y=pos.y, z=pos.z  })
+			local node_north =			core.get_node({x=pos.x,   y=pos.y, z=pos.z+1})
+			local node_south =			core.get_node({x=pos.x,   y=pos.y, z=pos.z-1})
 	-- corner 1
 			if ((node_west.name == roof and node_west.param2 == 0)
 			or (node_west.name == corner and node_west.param2 == 1))
 			and ((node_north.name == roof and node_north.param2 == 3)
 			or (node_north.name == corner and node_north.param2 == 3))
 			then
-				minetest.swap_node(pos, {name=corner, param2=0})
+				core.swap_node(pos, {name=corner, param2=0})
 			end
 
 			if ((node_north.name == roof and node_north.param2 == 1)
@@ -114,7 +114,7 @@ for i in pairs(CoRNeR) do
 			and ((node_east.name == roof and node_east.param2 == 0)
 			or (node_east.name == corner and node_east.param2 == 0))
 			then
-				minetest.swap_node(pos, {name=corner, param2=1})
+				core.swap_node(pos, {name=corner, param2=1})
 			end
 
 			if ((node_east.name == roof and node_east.param2 == 2)
@@ -122,7 +122,7 @@ for i in pairs(CoRNeR) do
 			and ((node_south.name == roof and node_south.param2 == 1)
 			or (node_south.name == corner and node_south.param2 == 1))
 			then
-				minetest.swap_node(pos, {name=corner, param2=2})
+				core.swap_node(pos, {name=corner, param2=2})
 			end
 
 			if ((node_south.name == roof and node_south.param2 == 3)
@@ -130,7 +130,7 @@ for i in pairs(CoRNeR) do
 			and ((node_west.name == roof and node_west.param2 == 2)
 			or (node_west.name == corner and node_west.param2 == 2))
 			then
-				minetest.swap_node(pos, {name=corner, param2=3})
+				core.swap_node(pos, {name=corner, param2=3})
 			end
 	-- corner 2
 			if ((node_west.name == roof and node_west.param2 == 2)
@@ -138,7 +138,7 @@ for i in pairs(CoRNeR) do
 			and ((node_north.name == roof and node_north.param2 == 1)
 			or (node_north.name == corner_2 and node_north.param2 == 3))
 			then
-				minetest.swap_node(pos, {name=corner_2, param2=0})
+				core.swap_node(pos, {name=corner_2, param2=0})
 			end
 
 			if ((node_north.name == roof and node_north.param2 == 3)
@@ -146,7 +146,7 @@ for i in pairs(CoRNeR) do
 			and ((node_east.name == roof and node_east.param2 == 2)
 			or (node_east.name == corner_2 and node_east.param2 == 0))
 			then
-				minetest.swap_node(pos, {name=corner_2, param2=1})
+				core.swap_node(pos, {name=corner_2, param2=1})
 			end
 
 			if ((node_east.name == roof and node_east.param2 == 0)
@@ -154,7 +154,7 @@ for i in pairs(CoRNeR) do
 			and ((node_south.name == roof and node_south.param2 == 3)
 			or (node_south.name == corner_2 and node_south.param2 == 1))
 			then
-				minetest.swap_node(pos, {name=corner_2, param2=2})
+				core.swap_node(pos, {name=corner_2, param2=2})
 			end
 
 			if ((node_south.name == roof and node_south.param2 == 1)
@@ -162,7 +162,7 @@ for i in pairs(CoRNeR) do
 			and ((node_west.name == roof and node_west.param2 == 0)
 			or (node_west.name == corner_2 and node_west.param2 == 2))
 			then
-				minetest.swap_node(pos, {name=corner_2, param2=3})
+				core.swap_node(pos, {name=corner_2, param2=3})
 			end
 
 		end,
@@ -172,7 +172,7 @@ end
 -----------------------------------------------------------------------------------------------
 -- Wet Reed Roof Corner 1
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:wetreed_roof_corner", {
+core.register_node("dryplants:wetreed_roof_corner", {
 	description = S("Wet Reed Roof Corner 1"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -203,7 +203,7 @@ minetest.register_node("dryplants:wetreed_roof_corner", {
 -----------------------------------------------------------------------------------------------
 -- Wet Reed Roof Corner 2
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:wetreed_roof_corner_2", {
+core.register_node("dryplants:wetreed_roof_corner_2", {
 	description = S("Wet Reed Roof Corner 2"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -247,13 +247,13 @@ for i in pairs(DRyiNG) do
 	local WeT = DRyiNG[i][1]
 	local DRy = DRyiNG[i][2]
 
-	minetest.register_abm({
+	core.register_abm({
 		nodenames = {WeT},
 		interval = 3600, --1200, -- 20 minutes: a minetest-day/night-cycle
 		chance = 1,
 		action = function(pos)
-			local direction = minetest.get_node(pos).param2
-			minetest.swap_node(pos, {name=DRy, param2=direction})
+			local direction = core.get_node(pos).param2
+			core.swap_node(pos, {name=DRy, param2=direction})
 		end,
 	})
 end
@@ -261,7 +261,7 @@ end
 -----------------------------------------------------------------------------------------------
 -- Reed
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reed", {
+core.register_node("dryplants:reed", {
 	description = S("Reed"),
 	paramtype = "light",
 	paramtype2 = "facedir",
@@ -274,7 +274,7 @@ minetest.register_node("dryplants:reed", {
 -----------------------------------------------------------------------------------------------
 -- Reed Slab
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reed_slab", {
+core.register_node("dryplants:reed_slab", {
 	description = S("Reed Slab"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -296,7 +296,7 @@ minetest.register_node("dryplants:reed_slab", {
 -----------------------------------------------------------------------------------------------
 -- Reed Roof
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reed_roof", {
+core.register_node("dryplants:reed_roof", {
 	description = S("Reed Roof"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -325,7 +325,7 @@ minetest.register_node("dryplants:reed_roof", {
 -----------------------------------------------------------------------------------------------
 -- Reed Roof Corner 1
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reed_roof_corner", {
+core.register_node("dryplants:reed_roof_corner", {
 	description = S("Reed Roof Corner 1"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -356,7 +356,7 @@ minetest.register_node("dryplants:reed_roof_corner", {
 -----------------------------------------------------------------------------------------------
 -- Reed Roof Corner 2
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reed_roof_corner_2", {
+core.register_node("dryplants:reed_roof_corner_2", {
 	description = S("Reed Roof Corner 2"),
 	drawtype = "nodebox",
 	paramtype = "light",

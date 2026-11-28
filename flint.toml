@@ -1,0 +1,9 @@
+[linter]
+# tables shared between a mod's files, kept global since other mods may use them
+globals = [
+	"nature",
+	"abstract_dryplants",
+	"abstract_ferns",
+	"abstract_trunks",
+	"abstract_woodsoils",
+]

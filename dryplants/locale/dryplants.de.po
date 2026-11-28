@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sickle"
+msgstr "Sichel"
+
+msgid "Cut Grass"
+msgstr "Grasschnitt"
+
+msgid "Hay"
+msgstr "Heu"
+
+msgid "Short Grass"
+msgstr "Kurzes Gras"
+
+msgid "Juncus"
+msgstr "Binsen"
+
+msgid "Wet Reed"
+msgstr "Nasses Schilf"
+
+msgid "Wet Reed Slab"
+msgstr "Nasse Schilfplatte"
+
+msgid "Wet Reed Roof"
+msgstr "Nasses Schilfdach"
+
+msgid "Wet Reed Roof Corner 1"
+msgstr "Nasser Schilfdachwinkel 1"
+
+msgid "Wet Reed Roof Corner 2"
+msgstr "Nasser Schilfdachwinkel 2"
+
+msgid "Reed"
+msgstr "Schilf"
+
+msgid "Reed Slab"
+msgstr "Schilfstufe"
+
+msgid "Reed Roof"
+msgstr "Schilfdach"
+
+msgid "Reed Roof Corner 1"
+msgstr "Schilfdachwinkel 1"
+
+msgid "Reed Roof Corner 2"
+msgstr "Schilfdachwinkel"
+
+msgid "Reedmace"
+msgstr "Rohrkolben"
+
+msgid "Reedmace, height: 1"
+msgstr "Rohrkolben, Höhe: 1"
+
+msgid "Reedmace, height: 2"
+msgstr "Rohrkolben, Höhe: 2"
+
+msgid "Reedmace, height: 3"
+msgstr "Rohrkolben, Höhe: 3"
+
+msgid "Reedmace, height: 3 & Spikes"
+msgstr "Rohrkolben, Höhe: 3 & Rispe"
+

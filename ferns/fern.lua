@@ -11,15 +11,15 @@
 -- http://www.mygarden.net.au/gardening/athyrium-yokoscense/3900/1
 -----------------------------------------------------------------------------------------------
 
-minetest.register_alias("ferns:fern_03", "default:fern_3")
-minetest.register_alias("ferns:fern_02", "default:fern_2")
-minetest.register_alias("ferns:fern_01", "default:fern_1")
+core.register_alias("ferns:fern_03", "default:fern_3")
+core.register_alias("ferns:fern_02", "default:fern_2")
+core.register_alias("ferns:fern_01", "default:fern_1")
 
 -- minetest-0.5: End
-minetest.register_alias("archaeplantae:fern",		"ferns:fern_03")
-minetest.register_alias("archaeplantae:fern_mid",	"ferns:fern_02")
-minetest.register_alias("archaeplantae:fern_small",	"ferns:fern_01")
-minetest.register_alias("ferns:fern_04",		"ferns:fern_02") -- for placing
+core.register_alias("archaeplantae:fern",		"ferns:fern_03")
+core.register_alias("archaeplantae:fern_mid",	"ferns:fern_02")
+core.register_alias("archaeplantae:fern_small",	"ferns:fern_01")
+core.register_alias("ferns:fern_04",		"ferns:fern_02") -- for placing
 
 local nodenames = {}
 
@@ -35,7 +35,7 @@ end
 -- Spawning
 -----------------------------------------------------------------------------------------------
 
-minetest.register_decoration({ -- near trees (woodlands)
+core.register_decoration({ -- near trees (woodlands)
 	decoration = nodenames,
 	deco_type = "simple",
 	flags = "all_floors",
@@ -56,7 +56,7 @@ minetest.register_decoration({ -- near trees (woodlands)
 	fill_ratio = 0.1,
 })
 
-minetest.register_decoration({ -- near stone (mountains)
+core.register_decoration({ -- near stone (mountains)
 	decoration = nodenames,
 	deco_type = "simple",
 	flags = "all_floors",
@@ -76,7 +76,7 @@ minetest.register_decoration({ -- near stone (mountains)
 	fill_ratio = 0.3,
 })
 
-minetest.register_decoration({ -- near stone (mountains)
+core.register_decoration({ -- near stone (mountains)
 	decoration = nodenames,
 	deco_type = "simple",
 	flags = "all_floors",

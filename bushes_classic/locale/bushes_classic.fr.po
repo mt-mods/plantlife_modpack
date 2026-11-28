@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Sugar"
+msgstr "Sucre"
+
+msgid "Strawberry"
+msgstr "Fraises"
+
+msgid "Raw Strawberry pie"
+msgstr "Tarte aux fraises (crue)"
+
+msgid "Cooked Strawberry pie"
+msgstr "Tarte aux fraises (cuite)"
+
+msgid "Slice of Strawberry pie"
+msgstr "Part de tarte aux fraises"
+
+msgid "Basket with Strawberry pies"
+msgstr "Panier de tartes aux fraises"
+
+msgid "Strawberry Bush"
+msgstr "Buisson de fraises"
+
+msgid "Blackberry"
+msgstr "Mûres"
+
+msgid "Raw Blackberry pie"
+msgstr "Tarte aux mûres (crue)"
+
+msgid "Cooked Blackberry pie"
+msgstr "Tarte aux mûres (cuite)"
+
+msgid "Slice of Blackberry pie"
+msgstr "Part de tarte aux mûres"
+
+msgid "Basket with Blackberry pies"
+msgstr "Panier de tartes aux fraises"
+
+msgid "Blackberry Bush"
+msgstr "Buisson de mûres"
+
+msgid "Blueberry"
+msgstr "Myrtilles"
+
+msgid "Raw Blueberry pie"
+msgstr "Tarte aux myrtilles (crue)"
+
+msgid "Cooked Blueberry pie"
+msgstr "Tarte aux myrtilles (cuite)"
+
+msgid "Slice of Blueberry pie"
+msgstr "Part de tarte aux myrtilles"
+
+msgid "Basket with Blueberry pies"
+msgstr "Panier de tartes aux mûres"
+
+msgid "Blueberry Bush"
+msgstr "Buisson de myrtilles"
+
+msgid "Raspberry"
+msgstr "Framboises"
+
+msgid "Raw Raspberry pie"
+msgstr "Tarte aux framboises (crue)"
+
+msgid "Cooked Raspberry pie"
+msgstr "Tarte aux framboises (cuite)"
+
+msgid "Slice of Raspberry pie"
+msgstr "Part de tarts aux framboises"
+
+msgid "Basket with Raspberry pies"
+msgstr "Panier de tartes aux framboises"
+
+msgid "Raspberry Bush"
+msgstr "Buisson de framboises"
+
+msgid "Gooseberry"
+msgstr "Groseilles"
+
+msgid "Raw Gooseberry pie"
+msgstr "Tarte aux groseilles (crue)"
+
+msgid "Cooked Gooseberry pie"
+msgstr "Tarte aux groseilles (cuite)"
+
+msgid "Slice of Gooseberry pie"
+msgstr "Part de tarte aux groseilles"
+
+msgid "Basket with Gooseberry pies"
+msgstr "Panier de tartes aux groseilles"
+
+msgid "Gooseberry Bush"
+msgstr "Buisson de groseilles"
+
+msgid "Mixed Berry"
+msgstr "Fruits rouges"
+
+msgid "Raw Mixed Berry pie"
+msgstr "Tarte aux fruits rouges (crue)"
+
+msgid "Cooked Mixed Berry pie"
+msgstr "Tarte aux fruits rouges (cuite)"
+
+msgid "Slice of Mixed Berry pie"
+msgstr "Part de tarte aux fruits rouges"
+
+msgid "Basket with Mixed Berry pies"
+msgstr "Panier de tartes aux fruits rouges"
+
+msgid "Currently fruitless Bush"
+msgstr "Buisson sans fruits pour l'instant"
+
+msgid "Basket"
+msgstr "Panier"
+

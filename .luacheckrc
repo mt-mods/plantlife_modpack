@@ -11,7 +11,7 @@ globals = {
 read_globals = {
 	table = {fields = {"copy"}},
 
-	"minetest", "ItemStack",
+	"core", "minetest", "ItemStack",
 	"vector",
 
 	"default",

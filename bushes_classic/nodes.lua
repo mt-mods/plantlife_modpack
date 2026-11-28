@@ -1,7 +1,7 @@
 -- support for i18n
-local S = minetest.get_translator("bushes_classic")
+local S = core.get_translator("bushes_classic")
 
-plantlife_bushes = {}
+local plantlife_bushes = {}
 
 -- TODO: add support for nodebreakers? those dig like mese picks
 plantlife_bushes.after_dig_node = function(pos, oldnode, oldmetadata, digger)
@@ -47,8 +47,8 @@ plantlife_bushes.after_dig_node = function(pos, oldnode, oldmetadata, digger)
 	elseif groupcaps.snappy then
 
 		-- plant a new bush without fruits
-		minetest.swap_node(pos, {type = "node", name = "bushes:fruitless_bush"})
-		local meta = minetest.get_meta(pos)
+		core.swap_node(pos, {type = "node", name = "bushes:fruitless_bush"})
+		local meta = core.get_meta(pos)
 		meta:set_string('bush_type', bush_name)
 
 		-- construct the stack of fruits the player will get
@@ -92,12 +92,12 @@ plantlife_bushes.after_dig_node = function(pos, oldnode, oldmetadata, digger)
 		if inventory:room_for_item("main", itemstack) then
 			inventory:add_item("main", itemstack)
 		else
-			minetest.item_drop(itemstack, digger, pos)
+			core.item_drop(itemstack, digger, pos)
 		end
 	end
 end
 
-plantlife_bushes.after_place_node = function(pos, placer, itemstack)
+plantlife_bushes.after_place_node = function(pos, _, itemstack)
 
 	if not (itemstack and pos) then
 		return
@@ -114,30 +114,30 @@ plantlife_bushes.after_place_node = function(pos, placer, itemstack)
 		return
 	end
 
-	minetest.swap_node(pos, {name = "bushes:fruitless_bush"})
-	local meta = minetest.get_meta(pos)
+	core.swap_node(pos, {name = "bushes:fruitless_bush"})
+	local meta = core.get_meta(pos)
 	meta:set_string("bush_type", name_parts[1])
 end
 
 -- regrow berries (uses a base abm instead of biome_lib because of the use of metadata).
 
-minetest.register_abm({
+core.register_abm({
 	nodenames = {"bushes:fruitless_bush"},
 	neighbors = {"group:soil", "group:potting_soil"},
 	interval = 500,
 	chance = 5,
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos)
 
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		local bush_name = meta:get_string("bush_type")
 
 		if bush_name and bush_name ~= "" then
 			local dirtpos = {x = pos.x, y = pos.y-1, z = pos.z}
-			local dirt = minetest.get_node(dirtpos)
-			local is_soil = minetest.get_item_group(dirt.name, "soil") or minetest.get_item_group(dirt.name, "potting_soil")
+			local dirt = core.get_node(dirtpos)
+			local is_soil = core.get_item_group(dirt.name, "soil") or core.get_item_group(dirt.name, "potting_soil")
 
 			if is_soil and (dirt.name == "farming:soil_wet" or math.random(1,3) == 1) then
-				minetest.swap_node( pos, {name = "bushes:" .. bush_name .. "_bush"})
+				core.swap_node( pos, {name = "bushes:" .. bush_name .. "_bush"})
 			end
 		end
 	end
@@ -147,7 +147,7 @@ minetest.register_abm({
 
 for i, bush_name in ipairs(bushes_classic.bushes) do
 
-	minetest.register_node(":bushes:basket_"..bush_name, {
+	core.register_node(":bushes:basket_"..bush_name, {
 		description = bushes_classic.bushes_descriptions[i][5],
 		drawtype = "mesh",
 		mesh = "bushes_basket_full.obj",
@@ -157,7 +157,7 @@ for i, bush_name in ipairs(bushes_classic.bushes) do
 		},
 		paramtype = "light",
 		paramtype2 = "facedir",
-		on_use = minetest.item_eat(18),
+		on_use = core.item_eat(18),
 		groups = { dig_immediate = 3 },
 		is_ground_content = false,
 	})
@@ -176,7 +176,7 @@ for i, bush_name in ipairs(bushes_classic.bushes) do
 		node_placement_prediction = "bushes:fruitless_bush"
 	end
 
-	minetest.register_node(":bushes:" .. bush_name .. "_bush", {
+	core.register_node(":bushes:" .. bush_name .. "_bush", {
 		description = bushes_classic.bushes_descriptions[i][6],
 		drawtype = "mesh",
 		mesh = "bushes_bush.obj",
@@ -203,7 +203,7 @@ for i, bush_name in ipairs(bushes_classic.bushes) do
 	end
 end
 
-minetest.register_node(":bushes:basket_empty", {
+core.register_node(":bushes:basket_empty", {
     description = S("Basket"),
 	drawtype = "mesh",
 	mesh = "bushes_basket_empty.obj",

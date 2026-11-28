@@ -2,9 +2,9 @@
 -- Code & textures by Mossmanikin
 
 -- support for i18n
-local S = minetest.get_translator("molehills")
+local S = core.get_translator("molehills")
 
-local molehill_rarity = minetest.settings:get("molehills.molehill_rarity") or 0.002
+local molehill_rarity = core.settings:get("molehills.molehill_rarity") or 0.002
 
 -- Node
 local mh_cbox = {
@@ -12,7 +12,7 @@ local mh_cbox = {
 	fixed = { -0.5, -0.5, -0.5, 0.5, -0.125, 0.5}
 }
 
-minetest.register_node("molehills:molehill",{
+core.register_node("molehills:molehill",{
 	drawtype = "mesh",
 	mesh = "molehill_molehill.obj",
 	description = S("Mole Hill"),
@@ -27,7 +27,7 @@ minetest.register_node("molehills:molehill",{
 })
 
 -- Crafting
-minetest.register_craft({ -- molehills --> dirt
+core.register_craft({ -- molehills --> dirt
 	output = "default:dirt",
 	recipe = {
 		{"molehills:molehill","molehills:molehill"},
@@ -36,7 +36,7 @@ minetest.register_craft({ -- molehills --> dirt
 })
 
 -- Generating
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {
 		"molehills:molehill"
 	},

@@ -1,5 +1,5 @@
 -- support for i18n
-local S = minetest.get_translator("cavestuff")
+local S = core.get_translator("cavestuff")
 
 --Rocks
 
@@ -8,7 +8,7 @@ local cbox = {
 	fixed = {-5/16, -8/16, -6/16, 5/16, -1/32, 5/16},
 }
 
-minetest.register_node("cavestuff:pebble_1",{
+core.register_node("cavestuff:pebble_1",{
 	description = S("Pebble"),
 	drawtype = "mesh",
 	mesh = "cavestuff_pebble.obj",
@@ -21,13 +21,13 @@ minetest.register_node("cavestuff:pebble_1",{
 	on_place = function(itemstack, placer, pointed_thing)
 		-- place a random pebble node
 		local stack = ItemStack("cavestuff:pebble_"..math.random(1,2))
-		local ret = minetest.item_place(stack, placer, pointed_thing)
+		local ret = core.item_place(stack, placer, pointed_thing)
 		return ItemStack("cavestuff:pebble_1 "..itemstack:get_count()-(1-ret:get_count()))
 	end,
 	sounds = default.node_sound_stone_defaults(),
 })
 
-minetest.register_node("cavestuff:pebble_2",{
+core.register_node("cavestuff:pebble_2",{
 	drawtype = "mesh",
 	mesh = "cavestuff_pebble.obj",
 	tiles = {"undergrowth_pebble.png"},
@@ -40,7 +40,7 @@ minetest.register_node("cavestuff:pebble_2",{
 	sounds = default.node_sound_stone_defaults(),
 })
 
-minetest.register_node("cavestuff:desert_pebble_1",{
+core.register_node("cavestuff:desert_pebble_1",{
 	description = S("Desert Pebble"),
 	drawtype = "mesh",
 	mesh = "cavestuff_pebble.obj",
@@ -53,13 +53,13 @@ minetest.register_node("cavestuff:desert_pebble_1",{
 	 on_place = function(itemstack, placer, pointed_thing)
 		-- place a random pebble node
 		local stack = ItemStack("cavestuff:desert_pebble_"..math.random(1,2))
-		local ret = minetest.item_place(stack, placer, pointed_thing)
+		local ret = core.item_place(stack, placer, pointed_thing)
 		return ItemStack("cavestuff:desert_pebble_1 "..itemstack:get_count()-(1-ret:get_count()))
 	end,
 	 sounds = default.node_sound_stone_defaults(),
 })
 
-minetest.register_node("cavestuff:desert_pebble_2",{
+core.register_node("cavestuff:desert_pebble_2",{
 	drawtype = "mesh",
 	mesh = "cavestuff_pebble.obj",
 	drop = "cavestuff:desert_pebble_1",
@@ -74,7 +74,7 @@ minetest.register_node("cavestuff:desert_pebble_2",{
 
 --Staclactites
 
-minetest.register_node("cavestuff:stalactite_1",{
+core.register_node("cavestuff:stalactite_1",{
 	drawtype="nodebox",
 	tiles = {"undergrowth_pebble.png"},
 	groups = {cracky=3,attached_node=1},
@@ -99,21 +99,21 @@ minetest.register_node("cavestuff:stalactite_1",{
 
 		if not placer then return end
 		local playername = placer:get_player_name()
-		if minetest.is_protected(place, playername)
-		or minetest.is_protected(above, playername) then
-			minetest.record_protection_violation(place, playername)
+		if core.is_protected(place, playername)
+		or core.is_protected(above, playername) then
+			core.record_protection_violation(place, playername)
 			return
 		end
 
-		if minetest.get_node(base).name == "default:stone"
-		and minetest.get_node(place).name == "air"
-		and minetest.get_node(above).name == "air"
+		if core.get_node(base).name == "default:stone"
+		and core.get_node(place).name == "air"
+		and core.get_node(above).name == "air"
 		then
-			minetest.swap_node(place, {
+			core.swap_node(place, {
 				name = "cavestuff:stalactite_"..math.random(1,3),
-				param2 = minetest.dir_to_wallmounted(vector.multiply(dir, -1))
+				param2 = core.dir_to_wallmounted(vector.multiply(dir, -1))
 			})
-			if not minetest.is_creative_enabled(playername) then
+			if not core.is_creative_enabled(playername) then
 				itemstack:take_item()
 			end
 		end
@@ -121,7 +121,7 @@ minetest.register_node("cavestuff:stalactite_1",{
 	end,
 })
 
-minetest.register_node("cavestuff:stalactite_2",{
+core.register_node("cavestuff:stalactite_2",{
 	drawtype="nodebox",
 	tiles = {"undergrowth_pebble.png"},
 	groups = {cracky=3,attached_node=1,not_in_creative_inventory=1},
@@ -140,7 +140,7 @@ minetest.register_node("cavestuff:stalactite_2",{
 	},
 })
 
-minetest.register_node("cavestuff:stalactite_3",{
+core.register_node("cavestuff:stalactite_3",{
 	drawtype="nodebox",
 	tiles = {"undergrowth_pebble.png"},
 	groups = {cracky=3,attached_node=1,not_in_creative_inventory=1},

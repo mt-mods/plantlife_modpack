@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Fiddlehead"
+msgstr "Filika Supro"
+
+msgid "Roasted Fiddlehead"
+msgstr "Rostita Filika Supro"
+
+msgid "Fern Tuber"
+msgstr "Filika Tubero"
+
+msgid "Roasted Fern Tuber"
+msgstr "Rostita Filika Tubero"
+
+msgid "Lady-fern (Athyrium)"
+msgstr "Afiriumo (Athyrium)"
+
+msgid "Giant Tree Fern Leaves"
+msgstr "Folioj de Giganta Arba Filiko"
+
+msgid "Giant Tree Fern Leave End"
+msgstr "Folifino de Giganta Arba Filiko"
+
+msgid "Giant Fern Trunk"
+msgstr "Trunko de Giganta Arba Filiko"
+
+msgid "Giant Tree Fern Sapling"
+msgstr "Arbido de Giganta Arba Filiko"
+
+msgid "Tree Fern Crown (Dicksonia)"
+msgstr "Krono de Arba Filiko"
+
+msgid "Young Horsetail (Equisetum) @1"
+msgstr "Juna Ekvizeto (Equisetum) @1"
+
+msgid "Horsetail (Equisetum)"
+msgstr "Ekvizeto (Equisetum)"
+
+msgid "Horsetail (Equisetum) @1"
+msgstr "Ekvizeto (Equisetum) @1"
+
+msgid "Fern Trunk (Dicksonia)"
+msgstr "Trunko de Arba Filiko (Dicksonia)"
+
+msgid "Tree Fern Sapling (Dicksonia)"
+msgstr "Arbido de Arba Filiko (Dicksonia)"
+

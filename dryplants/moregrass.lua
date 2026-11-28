@@ -1,4 +1,4 @@
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {
 		"default:grass_1",
 		"default:grass_2",

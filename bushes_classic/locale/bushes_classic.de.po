@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sugar"
+msgstr "Zucker"
+
+msgid "Strawberry"
+msgstr "Erdbeere"
+
+msgid "Raw Strawberry pie"
+msgstr "Rohe Erdbeertorte"
+
+msgid "Cooked Strawberry pie"
+msgstr "Erdbeertorte"
+
+msgid "Slice of Strawberry pie"
+msgstr "Erdbeertortenstück"
+
+msgid "Basket with Strawberry pies"
+msgstr "Korb mit Erdbeertorten"
+
+msgid "Strawberry Bush"
+msgstr "Erdbeerbusch"
+
+msgid "Blackberry"
+msgstr "Brombeere"
+
+msgid "Raw Blackberry pie"
+msgstr "Rohe Brombeertorte"
+
+msgid "Cooked Blackberry pie"
+msgstr "Brombeertorte"
+
+msgid "Slice of Blackberry pie"
+msgstr "Brombeertortenstück"
+
+msgid "Basket with Blackberry pies"
+msgstr "Korb mit Brombeertorten"
+
+msgid "Blackberry Bush"
+msgstr "Brombeerbusch"
+
+msgid "Blueberry"
+msgstr "Blaubeere"
+
+msgid "Raw Blueberry pie"
+msgstr "Rohe Blaubeertorte"
+
+msgid "Cooked Blueberry pie"
+msgstr "Blaubeertorte"
+
+msgid "Slice of Blueberry pie"
+msgstr "Blaubeertortenstück"
+
+msgid "Basket with Blueberry pies"
+msgstr "Korb mit Blaubeertorten"
+
+msgid "Blueberry Bush"
+msgstr "Blaubeerbusch"
+
+msgid "Raspberry"
+msgstr "Himbeere"
+
+msgid "Raw Raspberry pie"
+msgstr "Rohe Himbeertorte"
+
+msgid "Cooked Raspberry pie"
+msgstr "Himbeertorte"
+
+msgid "Slice of Raspberry pie"
+msgstr "Himbeertortenstück"
+
+msgid "Basket with Raspberry pies"
+msgstr "Korb mit Himbeertorten"
+
+msgid "Raspberry Bush"
+msgstr "Himbeerbusch"
+
+msgid "Gooseberry"
+msgstr "Stachelbeere"
+
+msgid "Raw Gooseberry pie"
+msgstr "Rohe Stachelbeertorte"
+
+msgid "Cooked Gooseberry pie"
+msgstr "Stachelbeertorte"
+
+msgid "Slice of Gooseberry pie"
+msgstr "Stachelbeertortenstück"
+
+msgid "Basket with Gooseberry pies"
+msgstr "Korb mit Stachelbeertorten"
+
+msgid "Gooseberry Bush"
+msgstr "Stachelbeerbusch"
+
+msgid "Mixed Berry"
+msgstr "Beerenmix"
+
+msgid "Raw Mixed Berry pie"
+msgstr "Rohe Beerenmixtorte"
+
+msgid "Cooked Mixed Berry pie"
+msgstr "Beerenmixtorte"
+
+msgid "Slice of Mixed Berry pie"
+msgstr "Beerenmixtortenstück"
+
+msgid "Basket with Mixed Berry pies"
+msgstr "Korb mit Beerenmixtorten"
+
+msgid "Currently fruitless Bush"
+msgstr "Zur Zeit früchteloser Busch"
+
+msgid "Basket"
+msgstr "Korb"
+

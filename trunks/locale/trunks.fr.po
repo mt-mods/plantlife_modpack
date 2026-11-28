@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Twig"
+msgstr "Brindille"
+
+msgid "Moss"
+msgstr "Mousse"
+
+msgid "Moss with Fungus"
+msgstr "Mousse et champignons"
+
+msgid "Twigs Block"
+msgstr "Bloc de brindilles"
+
+msgid "Twigs Slab"
+msgstr "Dalle en brindilles"
+
+msgid "Twigs Roof"
+msgstr "Toit de brindilles"
+
+msgid "Twigs Roof Corner 1"
+msgstr "Angle de toit de brindilles 1"
+
+msgid "Twigs Roof Corner 2"
+msgstr "Angle de toit de brindilles 2"
+
+msgid "@1 Root"
+msgstr "Racine de @1"
+

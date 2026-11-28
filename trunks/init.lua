@@ -2,8 +2,8 @@
 
 abstract_trunks = {}
 
-dofile(minetest.get_modpath("trunks").."/generating.lua")
-dofile(minetest.get_modpath("trunks").."/nodes.lua")
-dofile(minetest.get_modpath("trunks").."/crafting.lua")
+dofile(core.get_modpath("trunks").."/generating.lua")
+dofile(core.get_modpath("trunks").."/nodes.lua")
+dofile(core.get_modpath("trunks").."/crafting.lua")
 
 abstract_trunks.loaded = true

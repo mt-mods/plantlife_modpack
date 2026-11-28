@@ -1,11 +1,11 @@
 -- Code by Mossmanikin & Neuromancer
 -- support for i18n
-local S = minetest.get_translator("trunks")
+local S = core.get_translator("trunks")
 -----------------------------------------------------------------------------------------------
 -- TWiGS
 -----------------------------------------------------------------------------------------------
 -- For compatibility with older stuff
-minetest.register_alias("trunks:twig",	"trunks:twig_1")
+core.register_alias("trunks:twig",	"trunks:twig_1")
 
 local flat_stick = {-1/2, -1/2, -1/2, 1/2, -7/16, 1/2}
 local NoDe = { {1}, {2}, {3}, {4}, {5}, --[[{6},]] {7}, {8}, {9}, {10}, {11}, {12}, {13} }
@@ -14,7 +14,7 @@ local NoDe = { {1}, {2}, {3}, {4}, {5}, --[[{6},]] {7}, {8}, {9}, {10}, {11}, {1
 for i in pairs(NoDe) do
 	local NR = NoDe[i][1]
 	local iNV = NR - 1
-	minetest.register_node("trunks:twig_"..NR, {
+	core.register_node("trunks:twig_"..NR, {
 		description = S("Twig"),
 		inventory_image = "trunks_twig_"..NR..".png",
 		wield_image = "trunks_twig_"..NR..".png",
@@ -47,15 +47,15 @@ for i in pairs(NoDe) do
 
 			if not placer then return end
 			local playername = placer:get_player_name()
-			if minetest.is_protected(pt.above, playername) then
-				minetest.record_protection_violation(pt.above, playername)
+			if core.is_protected(pt.above, playername) then
+				core.record_protection_violation(pt.above, playername)
 				return
 			end
 
-			local direction = minetest.dir_to_facedir(placer:get_look_dir())
-			if minetest.get_node(pt.above).name=="air" then
-				minetest.swap_node(pt.above, {name="trunks:twig_"..math.random(1,4), param2=direction})
-				if not minetest.is_creative_enabled(playername) then
+			local direction = core.dir_to_facedir(placer:get_look_dir())
+			if core.get_node(pt.above).name=="air" then
+				core.swap_node(pt.above, {name="trunks:twig_"..math.random(1,4), param2=direction})
+				if not core.is_creative_enabled(playername) then
 					itemstack:take_item()
 				end
 				return itemstack
@@ -84,9 +84,11 @@ local cbox = {
 
 for r = 0, 3 do
 	local xform = ""
-	if r > 0 then xform = "^[transformR"..r*90 end
+	if r > 0 then
+		xform = "^[transformR"..r*90
+	end
 
-	minetest.register_node("trunks:moss_plain_"..r, {
+	core.register_node("trunks:moss_plain_"..r, {
 		description = S("Moss"),
 		drawtype = "nodebox",
 		tiles = {"trunks_moss.png"..xform},
@@ -107,7 +109,7 @@ for r = 0, 3 do
 	-----------------------------------------------------------------------------------------------
 	-- MoSS & FuNGuS
 	-----------------------------------------------------------------------------------------------
-	minetest.register_node("trunks:moss_with_fungus_"..r, {
+	core.register_node("trunks:moss_with_fungus_"..r, {
 		description = S("Moss with Fungus"),
 		drawtype = "nodebox",
 		tiles = {"trunks_moss_fungus.png"..xform},
@@ -126,15 +128,15 @@ for r = 0, 3 do
 	})
 end
 
-minetest.register_alias("trunks:moss", "trunks:moss_plain_0")
-minetest.register_alias("trunks:moss_fungus", "trunks:moss_with_fungus_0")
+core.register_alias("trunks:moss", "trunks:moss_plain_0")
+core.register_alias("trunks:moss_fungus", "trunks:moss_with_fungus_0")
 
 -----------------------------------------------------------------------------------------------
 -- TWiGS BLoCK
 -----------------------------------------------------------------------------------------------
-minetest.register_alias("woodstuff:twigs",	"trunks:twigs")
+core.register_alias("woodstuff:twigs",	"trunks:twigs")
 
-minetest.register_node("trunks:twigs", {
+core.register_node("trunks:twigs", {
 	description = S("Twigs Block"),
 	paramtype2 = "facedir",
 	tiles = {"trunks_twigs.png"},
@@ -146,9 +148,9 @@ minetest.register_node("trunks:twigs", {
 -----------------------------------------------------------------------------------------------
 -- TWiGS SLaB
 -----------------------------------------------------------------------------------------------
-minetest.register_alias("woodstuff:twigs_slab",	"trunks:twigs_slab")
+core.register_alias("woodstuff:twigs_slab",	"trunks:twigs_slab")
 
-minetest.register_node("trunks:twigs_slab", {
+core.register_node("trunks:twigs_slab", {
 	description = S("Twigs Slab"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -166,9 +168,9 @@ minetest.register_node("trunks:twigs_slab", {
 -----------------------------------------------------------------------------------------------
 -- TWiGS RooF
 -----------------------------------------------------------------------------------------------
-minetest.register_alias("woodstuff:twigs_roof",	"trunks:twigs_roof")
+core.register_alias("woodstuff:twigs_roof",	"trunks:twigs_roof")
 
-minetest.register_node("trunks:twigs_roof", {
+core.register_node("trunks:twigs_roof", {
 	description = S("Twigs Roof"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -190,9 +192,9 @@ minetest.register_node("trunks:twigs_roof", {
 -----------------------------------------------------------------------------------------------
 -- TWiGS RooF CoRNeR
 -----------------------------------------------------------------------------------------------
-minetest.register_alias("woodstuff:twigs_roof_corner", "trunks:twigs_roof_corner")
+core.register_alias("woodstuff:twigs_roof_corner", "trunks:twigs_roof_corner")
 
-minetest.register_node("trunks:twigs_roof_corner", {
+core.register_node("trunks:twigs_roof_corner", {
 	description = S("Twigs Roof Corner 1"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -219,9 +221,9 @@ minetest.register_node("trunks:twigs_roof_corner", {
 -----------------------------------------------------------------------------------------------
 -- TWiGS RooF CoRNeR 2
 -----------------------------------------------------------------------------------------------
-minetest.register_alias("woodstuff:twigs_roof_corner_2", "trunks:twigs_roof_corner_2")
+core.register_alias("woodstuff:twigs_roof_corner_2", "trunks:twigs_roof_corner_2")
 
-minetest.register_node("trunks:twigs_roof_corner_2", {
+core.register_node("trunks:twigs_roof_corner_2", {
 	description = S("Twigs Roof Corner 2"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -249,23 +251,23 @@ local roof = "trunks:twigs_roof"
 local corner = "trunks:twigs_roof_corner"
 local corner_2 = "trunks:twigs_roof_corner_2"
 
-minetest.register_abm({
+core.register_abm({
 	nodenames = {roof},
 	interval = 1,
 	chance = 1,
 	action = function(pos)
 
-		local node_east =			minetest.get_node({x=pos.x+1, y=pos.y, z=pos.z  })
-		local node_west =			minetest.get_node({x=pos.x-1, y=pos.y, z=pos.z  })
-		local node_north =			minetest.get_node({x=pos.x,   y=pos.y, z=pos.z+1})
-		local node_south =			minetest.get_node({x=pos.x,   y=pos.y, z=pos.z-1})
+		local node_east =			core.get_node({x=pos.x+1, y=pos.y, z=pos.z  })
+		local node_west =			core.get_node({x=pos.x-1, y=pos.y, z=pos.z  })
+		local node_north =			core.get_node({x=pos.x,   y=pos.y, z=pos.z+1})
+		local node_south =			core.get_node({x=pos.x,   y=pos.y, z=pos.z-1})
 	-- corner 1
 		if ((node_west.name == roof and node_west.param2 == 0)
 		or (node_west.name == corner and node_west.param2 == 1))
 		and ((node_north.name == roof and node_north.param2 == 3)
 		or (node_north.name == corner and node_north.param2 == 3))
 		then
-			minetest.swap_node(pos, {name=corner, param2=0})
+			core.swap_node(pos, {name=corner, param2=0})
 		end
 
 		if ((node_north.name == roof and node_north.param2 == 1)
@@ -273,7 +275,7 @@ minetest.register_abm({
 		and ((node_east.name == roof and node_east.param2 == 0)
 		or (node_east.name == corner and node_east.param2 == 0))
 		then
-			minetest.swap_node(pos, {name=corner, param2=1})
+			core.swap_node(pos, {name=corner, param2=1})
 		end
 
 		if ((node_east.name == roof and node_east.param2 == 2)
@@ -281,7 +283,7 @@ minetest.register_abm({
 		and ((node_south.name == roof and node_south.param2 == 1)
 		or (node_south.name == corner and node_south.param2 == 1))
 		then
-			minetest.swap_node(pos, {name=corner, param2=2})
+			core.swap_node(pos, {name=corner, param2=2})
 		end
 
 		if ((node_south.name == roof and node_south.param2 == 3)
@@ -289,7 +291,7 @@ minetest.register_abm({
 		and ((node_west.name == roof and node_west.param2 == 2)
 		or (node_west.name == corner and node_west.param2 == 2))
 		then
-			minetest.swap_node(pos, {name=corner, param2=3})
+			core.swap_node(pos, {name=corner, param2=3})
 		end
 	-- corner 2
 		if ((node_west.name == roof and node_west.param2 == 2)
@@ -297,7 +299,7 @@ minetest.register_abm({
 		and ((node_north.name == roof and node_north.param2 == 1)
 		or (node_north.name == corner_2 and node_north.param2 == 3))
 		then
-			minetest.swap_node(pos, {name=corner_2, param2=0})
+			core.swap_node(pos, {name=corner_2, param2=0})
 		end
 
 		if ((node_north.name == roof and node_north.param2 == 3)
@@ -305,7 +307,7 @@ minetest.register_abm({
 		and ((node_east.name == roof and node_east.param2 == 2)
 		or (node_east.name == corner_2 and node_east.param2 == 0))
 		then
-			minetest.swap_node(pos, {name=corner_2, param2=1})
+			core.swap_node(pos, {name=corner_2, param2=1})
 		end
 
 		if ((node_east.name == roof and node_east.param2 == 0)
@@ -313,7 +315,7 @@ minetest.register_abm({
 		and ((node_south.name == roof and node_south.param2 == 3)
 		or (node_south.name == corner_2 and node_south.param2 == 1))
 		then
-			minetest.swap_node(pos, {name=corner_2, param2=2})
+			core.swap_node(pos, {name=corner_2, param2=2})
 		end
 
 		if ((node_south.name == roof and node_south.param2 == 1)
@@ -321,7 +323,7 @@ minetest.register_abm({
 		and ((node_west.name == roof and node_west.param2 == 0)
 		or (node_west.name == corner_2 and node_west.param2 == 2))
 		then
-			minetest.swap_node(pos, {name=corner_2, param2=3})
+			core.swap_node(pos, {name=corner_2, param2=3})
 		end
 
 	end,
@@ -362,13 +364,13 @@ local TRuNKS = {
 for i in pairs(TRuNKS) do
 	local	MoD =			TRuNKS[i][1]
 	local	TRuNK =			TRuNKS[i][2]
-	if minetest.get_modpath(MoD) ~= nil then
+	if core.get_modpath(MoD) ~= nil then
 
-		local node = minetest.registered_nodes[MoD..":"..TRuNK]
+		local node = core.registered_nodes[MoD..":"..TRuNK]
 		if node then
 			local des = node.description
 
-			minetest.register_node("trunks:"..TRuNK.."root", {
+			core.register_node("trunks:"..TRuNK.."root", {
 				description = S("@1 Root", des),
 				paramtype = "light",
 				paramtype2 = "facedir",
@@ -399,12 +401,12 @@ for i in pairs(TRuNKS) do
 			})
 
 		else
-			minetest.log("error", string.format("[Trunks] warning: tree type '%s:%s' not found", MoD, TRuNK))
+			core.log("error", string.format("[Trunks] warning: tree type '%s:%s' not found", MoD, TRuNK))
 		end
 	end
 end
 
-minetest.register_alias("trunks:pine_trunkroot", "trunks:pine_treeroot")
+core.register_alias("trunks:pine_trunkroot", "trunks:pine_treeroot")
 
 -- convert moss to wallmounted mode so that attached_node works properly.
 
@@ -416,7 +418,7 @@ local fdirtowall = {
 	[4] = 2,
 }
 
-minetest.register_lbm({
+core.register_lbm({
 	name = "trunks:convert_moss_wallmounted",
 	label = "Convert moss to wallmounted mode",
 	run_at_every_load = true,
@@ -425,6 +427,6 @@ minetest.register_lbm({
 		local basedir = math.floor(node.param2 / 4)
 		local rot = node.param2 % 4
 		local newname = node.name == "trunks:moss_fungus" and "trunks:moss_with_fungus" or "trunks:moss_plain"
-		minetest.set_node(pos, {name = newname.."_"..rot, param2 = fdirtowall[basedir] })
+		core.set_node(pos, {name = newname.."_"..rot, param2 = fdirtowall[basedir] })
 	end
 })

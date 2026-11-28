@@ -1,5 +1,5 @@
 -- @reviewer: couldn't even find using biome_lib
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {"dryplants:grass_short"},
 	fill_ratio = 0.8,
 	y_min = 1,

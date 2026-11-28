@@ -27,8 +27,8 @@ local RaDiuS = {
 --  e = + , n = +
 abstract_woodsoils.place_soil = function(pos)
 
-	if minetest.get_item_group(minetest.get_node({x=pos.x,y=pos.y-1,z=pos.z}).name, "soil") > 0
-	or minetest.get_item_group(minetest.get_node({x=pos.x,y=pos.y-2,z=pos.z}).name, "soil") > 0 then
+	if core.get_item_group(core.get_node({x=pos.x,y=pos.y-1,z=pos.z}).name, "soil") > 0
+	or core.get_item_group(core.get_node({x=pos.x,y=pos.y-2,z=pos.z}).name, "soil") > 0 then
 		for i in pairs(RaDiuS) do
 			local WE1 = RaDiuS[i][1]
 			local NS1 = RaDiuS[i][2]
@@ -44,30 +44,30 @@ abstract_woodsoils.place_soil = function(pos)
 			local radius_3b = {x=pos.x+WE3,y=pos.y-2,z=pos.z+NS3}
 			--local node_1a = minetest.get_node(radius_1a)
 			--local node_1b = minetest.get_node(radius_1b)
-			local node_2a = minetest.get_node(radius_2a)
-			local node_2b = minetest.get_node(radius_2b)
-			local node_3a = minetest.get_node(radius_3a)
-			local node_3b = minetest.get_node(radius_3b)
+			local node_2a = core.get_node(radius_2a)
+			local node_2b = core.get_node(radius_2b)
+			local node_3a = core.get_node(radius_3a)
+			local node_3b = core.get_node(radius_3b)
 			-- Dirt with Leaves 1
-			if minetest.get_item_group(minetest.get_node(radius_1a).name, "soil") > 0 then
-				minetest.swap_node(radius_1a, {name="woodsoils:dirt_with_leaves_1"})
+			if core.get_item_group(core.get_node(radius_1a).name, "soil") > 0 then
+				core.swap_node(radius_1a, {name="woodsoils:dirt_with_leaves_1"})
 			end
-			if minetest.get_item_group(minetest.get_node(radius_1b).name, "soil") > 0 then
-				minetest.swap_node(radius_1b, {name="woodsoils:dirt_with_leaves_1"})
+			if core.get_item_group(core.get_node(radius_1b).name, "soil") > 0 then
+				core.swap_node(radius_1b, {name="woodsoils:dirt_with_leaves_1"})
 			end
 			-- Grass with Leaves 2
 			if string.find(node_2a.name, "dirt_with_grass") then
-				minetest.swap_node(radius_2a, {name="woodsoils:grass_with_leaves_2"})
+				core.swap_node(radius_2a, {name="woodsoils:grass_with_leaves_2"})
 			end
 			if string.find(node_2b.name, "dirt_with_grass") then
-				minetest.swap_node(radius_2b, {name="woodsoils:grass_with_leaves_2"})
+				core.swap_node(radius_2b, {name="woodsoils:grass_with_leaves_2"})
 			end
 			-- Grass with Leaves 1
 			if string.find(node_3a.name, "dirt_with_grass") then
-				minetest.swap_node(radius_3a, {name="woodsoils:grass_with_leaves_1"})
+				core.swap_node(radius_3a, {name="woodsoils:grass_with_leaves_1"})
 			end
 			if string.find(node_3b.name, "dirt_with_grass") then
-				minetest.swap_node(radius_3b, {name="woodsoils:grass_with_leaves_1"})
+				core.swap_node(radius_3b, {name="woodsoils:grass_with_leaves_1"})
 			end
 		end
 	end
@@ -81,7 +81,7 @@ end
 local function filter_known(list)
 	local known = {}
 	for _, name in ipairs(list) do
-		if name:find("^group:") or minetest.registered_nodes[name] or minetest.registered_aliases[name] then
+		if name:find("^group:") or core.registered_nodes[name] or core.registered_aliases[name] then
 			known[#known + 1] = name
 		end
 	end
@@ -93,7 +93,7 @@ local function check_surroundings(pos, def)
 		return true
 	end
 	local size, vertical = def.near_nodes_size, def.near_nodes_vertical
-	local found = minetest.find_nodes_in_area(
+	local found = core.find_nodes_in_area(
 		vector.offset(pos, -size, -vertical, -size),
 		vector.offset(pos, size, vertical, size),
 		def.near_nodes
@@ -101,18 +101,18 @@ local function check_surroundings(pos, def)
 	return #found >= def.near_nodes_count
 end
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
 	for _, def in ipairs(scans) do
 		def.nodes = filter_known(def.nodes)
 	end
 end)
 
-minetest.register_on_generated(function(minp, maxp)
+core.register_on_generated(function(minp, maxp)
 	for _, def in ipairs(scans) do
 		local y_min = math.max(minp.y, def.y_min)
 		local y_max = math.min(maxp.y, def.y_max)
 		if y_max >= y_min and #def.nodes > 0 then
-			local positions = minetest.find_nodes_in_area(
+			local positions = core.find_nodes_in_area(
 				{x = minp.x, y = y_min, z = minp.z},
 				{x = maxp.x, y = y_max, z = maxp.z},
 				def.nodes
@@ -168,7 +168,7 @@ register_scan({
 	y_max = 40,
 })
 
-minetest.register_abm({
+core.register_abm({
 	nodenames = {"default:papyrus"},
 	neighbors = {
 		"woodsoils:dirt_with_leaves_1",
@@ -178,22 +178,22 @@ minetest.register_abm({
 	},
 	interval = 50,
 	chance = 20,
-	action = function(pos, node)
+	action = function(pos)
 		pos.y = pos.y-1
-		local name = minetest.get_node(pos).name
+		local name = core.get_node(pos).name
 		if string.find(name, "_with_leaves_") then
-			if minetest.find_node_near(pos, 3, {"group:water"}) == nil then
+			if core.find_node_near(pos, 3, {"group:water"}) == nil then
 				return
 			end
 			pos.y = pos.y+1
 			local height = 0
-			while minetest.get_node(pos).name == "default:papyrus" and height < 4 do
+			while core.get_node(pos).name == "default:papyrus" and height < 4 do
 				height = height+1
 				pos.y = pos.y+1
 			end
 			if height < 4 then
-				if minetest.get_node(pos).name == "air" then
-					minetest.swap_node(pos, {name="default:papyrus"})
+				if core.get_node(pos).name == "air" then
+					core.swap_node(pos, {name="default:papyrus"})
 				end
 			end
 		end

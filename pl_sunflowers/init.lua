@@ -1,7 +1,7 @@
 -- support for i18n
-local S = minetest.get_translator("pl_sunflowers")
+local S = core.get_translator("pl_sunflowers")
 
-local sunflower_rarity = minetest.settings:get("pl_sunflowers.sunflower_rarity") or 0.005
+local sunflower_rarity = core.settings:get("pl_sunflowers.sunflower_rarity") or 0.005
 
 local box = {
 	type="fixed",
@@ -9,11 +9,11 @@ local box = {
 }
 
 local sunflower_drop = "farming:seed_wheat"
-if minetest.registered_items["farming:seed_spelt"] then
+if core.registered_items["farming:seed_spelt"] then
 	sunflower_drop = "farming:seed_spelt"
 end
 
-minetest.register_node(":flowers:sunflower", {
+core.register_node(":flowers:sunflower", {
 	description = S("Sunflower"),
 	drawtype = "mesh",
 	paramtype = "light",
@@ -38,7 +38,7 @@ minetest.register_node(":flowers:sunflower", {
 	}
 })
 
-minetest.register_decoration({
+core.register_decoration({
 	decoration = {
 		"flowers:sunflower"
 	},
@@ -54,4 +54,4 @@ minetest.register_decoration({
 	flags = "all_floors",
 })
 
-minetest.register_alias("sunflower:sunflower", "flowers:sunflower")
+core.register_alias("sunflower:sunflower", "flowers:sunflower")

@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sugar"
+msgstr "Şeker"
+
+msgid "Strawberry"
+msgstr "Çilek"
+
+msgid "Raw Strawberry pie"
+msgstr "Çilekli çiğ pasta"
+
+msgid "Cooked Strawberry pie"
+msgstr "Pişmiş çilekli pasta "
+
+msgid "Slice of Strawberry pie"
+msgstr "Çilekli pasta dilimi"
+
+msgid "Basket with Strawberry pies"
+msgstr "Çilekli pasta sepeti"
+
+msgid "Strawberry Bush"
+msgstr "Çilek fidanı"
+
+msgid "Blackberry"
+msgstr "Böğürtlen"
+
+msgid "Raw Blackberry pie"
+msgstr "Böğürtlenli çiğ pasta"
+
+msgid "Cooked Blackberry pie"
+msgstr "Pişmiş böğürtlenli pasta"
+
+msgid "Slice of Blackberry pie"
+msgstr "Böğürtlenli pasta dilimi"
+
+msgid "Basket with Blackberry pies"
+msgstr "Böğürtlenli pasta sepeti"
+
+msgid "Blackberry Bush"
+msgstr "Böğürtlen fidanı"
+
+msgid "Blueberry"
+msgstr "Yaban mersini"
+
+msgid "Raw Blueberry pie"
+msgstr "Yaban mersinli çiğ pasta"
+
+msgid "Cooked Blueberry pie"
+msgstr "Pişmiş yaban mersinli pasta"
+
+msgid "Slice of Blueberry pie"
+msgstr "Yaban mersinli pasta dilimi"
+
+msgid "Basket with Blueberry pies"
+msgstr "Yaban mersini pastalı sepet"
+
+msgid "Blueberry Bush"
+msgstr "Yaban mersini fidanı"
+
+msgid "Raspberry"
+msgstr "Ahududu"
+
+msgid "Raw Raspberry pie"
+msgstr "Ahududulu çiğ pasta"
+
+msgid "Cooked Raspberry pie"
+msgstr "Pişmiş ahududulu pasta"
+
+msgid "Slice of Raspberry pie"
+msgstr "Ahududulu pasta dilimi"
+
+msgid "Basket with Raspberry pies"
+msgstr "Ahududulu pasta sepeti"
+
+msgid "Raspberry Bush"
+msgstr "Ahududu fidanı"
+
+msgid "Gooseberry"
+msgstr "Bektaşi üzümü"
+
+msgid "Raw Gooseberry pie"
+msgstr "Bektaşi üzümlü çiğ pasta"
+
+msgid "Cooked Gooseberry pie"
+msgstr "Pişmiş bektaşi üzümlü pasta"
+
+msgid "Slice of Gooseberry pie"
+msgstr "Bektaşi üzümlü pasta dilimi"
+
+msgid "Basket with Gooseberry pies"
+msgstr "Bektaşi üzümlü pasta sepeti"
+
+msgid "Gooseberry Bush"
+msgstr "Bektaşi üzümü fidanı"
+
+msgid "Mixed Berry"
+msgstr "Dut"
+
+msgid "Raw Mixed Berry pie"
+msgstr "Dutlu çiğ pasta"
+
+msgid "Cooked Mixed Berry pie"
+msgstr "Pişmiş dutlu pasta"
+
+msgid "Slice of Mixed Berry pie"
+msgstr "Dutlu pasta dilimi"
+
+msgid "Basket with Mixed Berry pies"
+msgstr "Dutlu pasta sepeti"
+
+msgid "Currently fruitless Bush"
+msgstr "Fidanı şu anda meyvesiz"
+
+msgid "Basket"
+msgstr "Sepet"
+

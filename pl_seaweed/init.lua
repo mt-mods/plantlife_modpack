@@ -1,10 +1,10 @@
 -- support for i18n
-local S = minetest.get_translator("pl_seaweed")
+local S = core.get_translator("pl_seaweed")
 
-local seaweed_rarity = minetest.settings:get("pl_seaweed.seaweed_rarity") or 0.06
+local seaweed_rarity = core.settings:get("pl_seaweed.seaweed_rarity") or 0.06
 
 local function get_ndef(name)
-	return minetest.registered_nodes[name] or {}
+	return core.registered_nodes[name] or {}
 end
 
 local algae_list = { {nil}, {2}, {3}, {4} }
@@ -18,7 +18,7 @@ for i in ipairs(algae_list) do
 		algae_groups = { snappy = 3,flammable=2,flower=1, not_in_creative_inventory=1 }
 	end
 
-	minetest.register_node(":flowers:seaweed"..num, {
+	core.register_node(":flowers:seaweed"..num, {
 		description = S("Seaweed"),
 		drawtype = "nodebox",
 		tiles = {
@@ -56,9 +56,9 @@ for i in ipairs(algae_list) do
 
 			local place_pos = nil
 			local top_pos = {x=pt.under.x, y=pt.under.y+1, z=pt.under.z}
-			local under_node = minetest.get_node(pt.under)
-			local above_node = minetest.get_node(pt.above)
-			local top_node	 = minetest.get_node(top_pos)
+			local under_node = core.get_node(pt.under)
+			local above_node = core.get_node(pt.above)
+			local top_node	 = core.get_node(top_pos)
 			if get_ndef(under_node.name)["buildable_to"] then
 				if under_node.name ~= "default:water_source" then
 					place_pos = pt.under
@@ -73,7 +73,7 @@ for i in ipairs(algae_list) do
 			if not place_pos then return end -- something went wrong :P
 
 			local pname = placer:get_player_name()
-			if not minetest.is_protected(place_pos, pname) then
+			if not core.is_protected(place_pos, pname) then
 
 			local nodename = "default:cobble" -- :D
 
@@ -89,13 +89,13 @@ for i in ipairs(algae_list) do
 					elseif seaweed == 4 then
 						nodename = "flowers:seaweed_4"
 					end
-					minetest.swap_node(place_pos, {name = nodename, param2 = math.random(0,3) })
+					core.swap_node(place_pos, {name = nodename, param2 = math.random(0,3) })
 				else
-					local fdir = minetest.dir_to_facedir(placer:get_look_dir())
-					minetest.swap_node(place_pos, {name = "flowers:seaweed", param2 = fdir})
+					local fdir = core.dir_to_facedir(placer:get_look_dir())
+					core.swap_node(place_pos, {name = "flowers:seaweed", param2 = fdir})
 				end
 
-				if not minetest.is_creative_enabled(pname) then
+				if not core.is_creative_enabled(pname) then
 					itemstack:take_item()
 				end
 				return itemstack
@@ -103,7 +103,7 @@ for i in ipairs(algae_list) do
 		end,
 	})
 
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "flowers:seaweed"..num,
 		decoration = {"flowers:seaweed"..num},
 		place_on = {"default:water_source"},
@@ -117,7 +117,7 @@ for i in ipairs(algae_list) do
 		y_max = 1,
 	})
 
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "flowers:seaweed"..num .."_sand",
 		decoration = {"flowers:seaweed"..num},
 		place_on = {"default:sand"},
@@ -132,9 +132,9 @@ for i in ipairs(algae_list) do
 	})
 end
 
-minetest.register_alias("flowers:flower_seaweed", "flowers:seaweed")
-minetest.register_alias("along_shore:pondscum_1", "flowers:seaweed")
-minetest.register_alias("along_shore:seaweed_1", "flowers:seaweed")
-minetest.register_alias("along_shore:seaweed_2", "flowers:seaweed_2")
-minetest.register_alias("along_shore:seaweed_3", "flowers:seaweed_3")
-minetest.register_alias("along_shore:seaweed_4", "flowers:seaweed_4")
+core.register_alias("flowers:flower_seaweed", "flowers:seaweed")
+core.register_alias("along_shore:pondscum_1", "flowers:seaweed")
+core.register_alias("along_shore:seaweed_1", "flowers:seaweed")
+core.register_alias("along_shore:seaweed_2", "flowers:seaweed_2")
+core.register_alias("along_shore:seaweed_3", "flowers:seaweed_3")
+core.register_alias("along_shore:seaweed_4", "flowers:seaweed_4")

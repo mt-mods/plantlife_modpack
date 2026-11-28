@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Fiddlehead"
+msgstr "Crosse de fougère"
+
+msgid "Roasted Fiddlehead"
+msgstr "Crosse de fougère rôtie"
+
+msgid "Fern Tuber"
+msgstr "Tubercule de fougère"
+
+msgid "Roasted Fern Tuber"
+msgstr "Tubercule de fougère rôti"
+
+msgid "Lady-fern (Athyrium)"
+msgstr "Fougère (Athyrium)"
+
+msgid "Giant Tree Fern Leaves"
+msgstr "Feuilles de fougère géante"
+
+msgid "Giant Tree Fern Leave End"
+msgstr "Feuilles de fougère géante (extrémité)"
+
+msgid "Giant Fern Trunk"
+msgstr "Tronc de fougère géante"
+
+msgid "Giant Tree Fern Sapling"
+msgstr "Pousse de fougère géante"
+
+msgid "Tree Fern Crown (Dicksonia)"
+msgstr "Fougère en couronne (Dicksonia)"
+
+msgid "Young Horsetail (Equisetum) @1"
+msgstr "Pousse de prêle (Equisetum) @1"
+
+msgid "Horsetail (Equisetum)"
+msgstr "Prêle (Equisetum)"
+
+msgid "Horsetail (Equisetum) @1"
+msgstr "Prêle (Equisetum) @1"
+
+msgid "Fern Trunk (Dicksonia)"
+msgstr "Tronc de fougère en couronne (Dicksonia)"
+
+msgid "Tree Fern Sapling (Dicksonia)"
+msgstr "Pousse de fougère en couronne (Dicksonia)"
+

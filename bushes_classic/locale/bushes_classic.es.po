@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sugar"
+msgstr "Azúcar"
+
+msgid "Strawberry"
+msgstr "Frutilla"
+
+msgid "Raw Strawberry pie"
+msgstr "Pastel de Frutilla Crudo"
+
+msgid "Cooked Strawberry pie"
+msgstr "Pastel de Frutilla Cocido"
+
+msgid "Slice of Strawberry pie"
+msgstr "Rebanada de Pastel de Frutilla"
+
+msgid "Basket with Strawberry pies"
+msgstr "Cesta con Pasteles de Frutilla"
+
+msgid "Strawberry Bush"
+msgstr "Arbusto de Frutilla"
+
+msgid "Blackberry"
+msgstr "Mora"
+
+msgid "Raw Blackberry pie"
+msgstr "Pastel de Mora Crudo"
+
+msgid "Cooked Blackberry pie"
+msgstr "Pastel de Mora Cocido"
+
+msgid "Slice of Blackberry pie"
+msgstr "Rebanada de Pastel de Mora"
+
+msgid "Basket with Blackberry pies"
+msgstr "Cesta con Pasteles de Mora"
+
+msgid "Blackberry Bush"
+msgstr "Arbusto de Mora"
+
+msgid "Blueberry"
+msgstr "Arándano"
+
+msgid "Raw Blueberry pie"
+msgstr "Pastel de Arándano Crudo"
+
+msgid "Cooked Blueberry pie"
+msgstr "Pastel de Arándano Cocido"
+
+msgid "Slice of Blueberry pie"
+msgstr "Rebanada de Pastel de Arándano"
+
+msgid "Basket with Blueberry pies"
+msgstr "Cesta con Pasteles de Arándano"
+
+msgid "Blueberry Bush"
+msgstr "Arbusto de Arándano"
+
+msgid "Raspberry"
+msgstr "Frambuesa"
+
+msgid "Raw Raspberry pie"
+msgstr "Pastel de Frambuesa Crudo"
+
+msgid "Cooked Raspberry pie"
+msgstr "Pastel de Frambuesa Cocido"
+
+msgid "Slice of Raspberry pie"
+msgstr "Rebanada de Pastel de Frambuesa"
+
+msgid "Basket with Raspberry pies"
+msgstr "Cesta con Pasteles de Frambuesa"
+
+msgid "Raspberry Bush"
+msgstr "Arbusto de Frambuesa"
+
+msgid "Gooseberry"
+msgstr "Grosella"
+
+msgid "Raw Gooseberry pie"
+msgstr "Pastel de Grosella Crudo"
+
+msgid "Cooked Gooseberry pie"
+msgstr "Pastel de Grosella Cocido"
+
+msgid "Slice of Gooseberry pie"
+msgstr "Rebanada de Pastel de Grosella"
+
+msgid "Basket with Gooseberry pies"
+msgstr "Cesta con Pasteles de Grosella"
+
+msgid "Gooseberry Bush"
+msgstr "Arbusto de Grosella"
+
+msgid "Mixed Berry"
+msgstr "Mezcla de Baya"
+
+msgid "Raw Mixed Berry pie"
+msgstr "Pastel de Mezcla de Bayas Cruda"
+
+msgid "Cooked Mixed Berry pie"
+msgstr "Pastel de Mezcla de Bayas Cocido"
+
+msgid "Slice of Mixed Berry pie"
+msgstr "Rebanada de Pastel de Mezcla de Bayas"
+
+msgid "Basket with Mixed Berry pies"
+msgstr "Cesta con Pasteles de Mezcla de Baya"
+
+msgid "Currently fruitless Bush"
+msgstr "Arbusto actualmente infructuoso"
+
+msgid "Basket"
+msgstr "Cesta"
+

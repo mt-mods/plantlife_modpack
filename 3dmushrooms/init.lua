@@ -1,6 +1,6 @@
 -- 3D Mushroom mod by VanessaE
 
-minetest.override_item("flowers:mushroom_fertile_brown", {
+core.override_item("flowers:mushroom_fertile_brown", {
 	drawtype = "mesh",
 	mesh = "3dmushrooms.obj",
 	tiles = {"3dmushrooms_brown.png"},
@@ -12,7 +12,7 @@ minetest.override_item("flowers:mushroom_fertile_brown", {
 	wield_image = "3dmushrooms_brown_inv.png"
 })
 
-minetest.override_item("flowers:mushroom_brown", {
+core.override_item("flowers:mushroom_brown", {
 	drawtype = "mesh",
 	mesh = "3dmushrooms.obj",
 	tiles = {"3dmushrooms_brown.png"},
@@ -24,7 +24,7 @@ minetest.override_item("flowers:mushroom_brown", {
 	wield_image = "3dmushrooms_brown_inv.png"
 })
 
-minetest.override_item("flowers:mushroom_fertile_red", {
+core.override_item("flowers:mushroom_fertile_red", {
 	drawtype = "mesh",
 	mesh = "3dmushrooms.obj",
 	tiles = {"3dmushrooms_red.png"},
@@ -36,7 +36,7 @@ minetest.override_item("flowers:mushroom_fertile_red", {
 	wield_image = "3dmushrooms_red_inv.png"
 })
 
-minetest.override_item("flowers:mushroom_red", {
+core.override_item("flowers:mushroom_red", {
 	drawtype = "mesh",
 	mesh = "3dmushrooms.obj",
 	tiles = {"3dmushrooms_red.png"},
@@ -50,16 +50,16 @@ minetest.override_item("flowers:mushroom_red", {
 
 -- aliases to the default mushrooms
 
-minetest.register_alias("mushroom:brown", "flowers:mushroom_brown")
-minetest.register_alias("mushroom:brown_natural", "flowers:mushroom_fertile_brown")
-minetest.register_alias("mushroom:spore_brown", "flowers:mushroom_spores_brown")
-minetest.register_alias("mushroom:spore2", "flowers:mushroom_spores_brown")
-minetest.register_alias("mushroom:brown_essence", "flowers:mushroom_brown")
+core.register_alias("mushroom:brown", "flowers:mushroom_brown")
+core.register_alias("mushroom:brown_natural", "flowers:mushroom_fertile_brown")
+core.register_alias("mushroom:spore_brown", "flowers:mushroom_spores_brown")
+core.register_alias("mushroom:spore2", "flowers:mushroom_spores_brown")
+core.register_alias("mushroom:brown_essence", "flowers:mushroom_brown")
 
-minetest.register_alias("mushroom:red", "flowers:mushroom_red")
-minetest.register_alias("mushroom:red_natural", "flowers:mushroom_fertile_red")
-minetest.register_alias("mushroom:spore_red", "flowers:mushroom_spores_red")
-minetest.register_alias("mushroom:spore1", "flowers:mushroom_spores_red")
-minetest.register_alias("mushroom:poison", "flowers:mushroom_red")
+core.register_alias("mushroom:red", "flowers:mushroom_red")
+core.register_alias("mushroom:red_natural", "flowers:mushroom_fertile_red")
+core.register_alias("mushroom:spore_red", "flowers:mushroom_spores_red")
+core.register_alias("mushroom:spore1", "flowers:mushroom_spores_red")
+core.register_alias("mushroom:poison", "flowers:mushroom_red")
 
-minetest.register_alias("mushroom:identifier", "default:mese_crystal_fragment")
+core.register_alias("mushroom:identifier", "default:mese_crystal_fragment")

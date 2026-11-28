@@ -1,10 +1,10 @@
 -- support for i18n
-local S = minetest.get_translator("pl_waterlilies")
+local S = core.get_translator("pl_waterlilies")
 
-local fill_ratio = minetest.settings:get("pl_waterlilies.waterlily_rarity") or 0.03
+local fill_ratio = core.settings:get("pl_waterlilies.waterlily_rarity") or 0.03
 
 local function get_ndef(name)
-	return minetest.registered_nodes[name] or {}
+	return core.registered_nodes[name] or {}
 end
 
 local lilies_list = {
@@ -38,7 +38,7 @@ for i in ipairs(lilies_list) do
 		lily_groups = { snappy = 3,flammable=2,flower=1, not_in_creative_inventory=1 }
 	end
 
-	minetest.register_node(":flowers:waterlily"..deg1, {
+	core.register_node(":flowers:waterlily"..deg1, {
 		description = S("Waterlily"),
 		drawtype = "nodebox",
 		tiles = {
@@ -77,9 +77,9 @@ for i in ipairs(lilies_list) do
 
 			local place_pos = nil
 			local top_pos = {x=pt.under.x, y=pt.under.y+1, z=pt.under.z}
-			local under_node = minetest.get_node(pt.under)
-			local above_node = minetest.get_node(pt.above)
-			local top_node	 = minetest.get_node(top_pos)
+			local under_node = core.get_node(pt.under)
+			local above_node = core.get_node(pt.above)
+			local top_node	 = core.get_node(top_pos)
 
 			if get_ndef(under_node.name)["buildable_to"] then
 				if under_node.name ~= "default:water_source" then
@@ -94,7 +94,7 @@ for i in ipairs(lilies_list) do
 			end
 
 			local pname = placer:get_player_name()
-			if place_pos and not minetest.is_protected(place_pos, pname) then
+			if place_pos and not core.is_protected(place_pos, pname) then
 
 			local nodename = "default:cobble" -- if this block appears, something went....wrong :-)
 
@@ -117,13 +117,13 @@ for i in ipairs(lilies_list) do
 					elseif waterlily == 8 then
 						nodename = "flowers:waterlily_s4"
 					end
-					minetest.swap_node(place_pos, {name = nodename, param2 = math.random(0,3) })
+					core.swap_node(place_pos, {name = nodename, param2 = math.random(0,3) })
 				else
-					local fdir = minetest.dir_to_facedir(placer:get_look_dir())
-					minetest.swap_node(place_pos, {name = "flowers:waterlily", param2 = fdir})
+					local fdir = core.dir_to_facedir(placer:get_look_dir())
+					core.swap_node(place_pos, {name = "flowers:waterlily", param2 = fdir})
 				end
 
-				if not minetest.is_creative_enabled(pname) then
+				if not core.is_creative_enabled(pname) then
 					itemstack:take_item()
 				end
 				return itemstack
@@ -131,7 +131,7 @@ for i in ipairs(lilies_list) do
 		end,
 	})
 
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "flowers:waterlily"..deg1,
 		decoration = {"flowers:waterlily"..deg1},
 		place_on = {"default:water_source"},
@@ -145,7 +145,7 @@ for i in ipairs(lilies_list) do
 		y_max = 1,
 	})
 
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "flowers:waterlily"..deg1 .."_relative",
 		decoration = {"flowers:waterlily"..deg1},
 		place_on = {"default:water_source"},
@@ -159,7 +159,7 @@ for i in ipairs(lilies_list) do
 		y_max = 1,
 	})
 
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "flowers:waterlily"..deg1 .."_relative",
 		decoration = {"flowers:waterlily"..deg1},
 		place_on = {"default:water_source"},
@@ -174,12 +174,12 @@ for i in ipairs(lilies_list) do
 	})
 end
 
-minetest.register_alias( "flowers:flower_waterlily", "flowers:waterlily")
-minetest.register_alias( "flowers:flower_waterlily_225", "flowers:waterlily_225")
-minetest.register_alias( "flowers:flower_waterlily_45", "flowers:waterlily_45")
-minetest.register_alias( "flowers:flower_waterlily_675", "flowers:waterlily_675")
-minetest.register_alias( "trunks:lilypad", "flowers:waterlily_s1")
-minetest.register_alias( "along_shore:lilypads_1", "flowers:waterlily_s1")
-minetest.register_alias( "along_shore:lilypads_2", "flowers:waterlily_s2")
-minetest.register_alias( "along_shore:lilypads_3", "flowers:waterlily_s3")
-minetest.register_alias( "along_shore:lilypads_4", "flowers:waterlily_s4")
+core.register_alias( "flowers:flower_waterlily", "flowers:waterlily")
+core.register_alias( "flowers:flower_waterlily_225", "flowers:waterlily_225")
+core.register_alias( "flowers:flower_waterlily_45", "flowers:waterlily_45")
+core.register_alias( "flowers:flower_waterlily_675", "flowers:waterlily_675")
+core.register_alias( "trunks:lilypad", "flowers:waterlily_s1")
+core.register_alias( "along_shore:lilypads_1", "flowers:waterlily_s1")
+core.register_alias( "along_shore:lilypads_2", "flowers:waterlily_s2")
+core.register_alias( "along_shore:lilypads_3", "flowers:waterlily_s3")
+core.register_alias( "along_shore:lilypads_4", "flowers:waterlily_s4")

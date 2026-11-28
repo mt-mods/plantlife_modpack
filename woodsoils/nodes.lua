@@ -1,9 +1,9 @@
 -- support for i18n
-local S = minetest.get_translator("woodsoils")
+local S = core.get_translator("woodsoils")
 
 -- nodes
 
-minetest.register_node("woodsoils:dirt_with_leaves_1", {
+core.register_node("woodsoils:dirt_with_leaves_1", {
 	description = S("Forest Soil 1"),
 	tiles = {
 		"default_dirt.png^woodsoils_ground_cover.png",
@@ -26,7 +26,7 @@ minetest.register_node("woodsoils:dirt_with_leaves_1", {
 	}
 })
 
-minetest.register_node("woodsoils:dirt_with_leaves_2", {
+core.register_node("woodsoils:dirt_with_leaves_2", {
 	description = S("Forest Soil 2"),
 	tiles = {
 		"woodsoils_ground.png",
@@ -49,7 +49,7 @@ minetest.register_node("woodsoils:dirt_with_leaves_2", {
 	}
 })
 
-minetest.register_node("woodsoils:grass_with_leaves_1", {
+core.register_node("woodsoils:grass_with_leaves_1", {
 	description = S("Forest Soil 3"),
 	tiles = {
 		"default_grass.png^woodsoils_ground_cover2.png",
@@ -72,7 +72,7 @@ minetest.register_node("woodsoils:grass_with_leaves_1", {
 	}
 })
 
-minetest.register_node("woodsoils:grass_with_leaves_2", {
+core.register_node("woodsoils:grass_with_leaves_2", {
 	description = S("Forest Soil 4"),
 	tiles = {
 		"default_grass.png^woodsoils_ground_cover.png",
@@ -96,7 +96,7 @@ minetest.register_node("woodsoils:grass_with_leaves_2", {
 })
 
 -- For compatibility with older stuff
-minetest.register_alias("forestsoils:dirt_with_leaves_1",	"woodsoils:dirt_with_leaves_1")
-minetest.register_alias("forestsoils:dirt_with_leaves_2",	"woodsoils:dirt_with_leaves_2")
-minetest.register_alias("forestsoils:grass_with_leaves_1",	"woodsoils:grass_with_leaves_1")
-minetest.register_alias("forestsoils:grass_with_leaves_2",	"woodsoils:grass_with_leaves_2")
+core.register_alias("forestsoils:dirt_with_leaves_1",	"woodsoils:dirt_with_leaves_1")
+core.register_alias("forestsoils:dirt_with_leaves_2",	"woodsoils:dirt_with_leaves_2")
+core.register_alias("forestsoils:grass_with_leaves_1",	"woodsoils:grass_with_leaves_1")
+core.register_alias("forestsoils:grass_with_leaves_2",	"woodsoils:grass_with_leaves_2")

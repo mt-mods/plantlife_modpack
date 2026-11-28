@@ -7,20 +7,20 @@
 -----------------------------------------------------------------------------------------------
 
 -- support for i18n
-local S = minetest.get_translator("ferns")
+local S = core.get_translator("ferns")
 
 function abstract_ferns.can_grow_tree_fern(pos)
-	local node_name = minetest.get_node(pos).name
+	local node_name = core.get_node(pos).name
 	if node_name ~= "air" and node_name ~= "ferns:sapling_tree_fern" and node_name ~= "default:junglegrass" then
 		return false
 	end
 
-	local below_name = minetest.get_node(vector.new(pos.x, pos.y - 1, pos.z)).name
-	if minetest.get_item_group(below_name, "soil") == 0 and minetest.get_item_group(below_name, "sand") == 0 then
+	local below_name = core.get_node(vector.new(pos.x, pos.y - 1, pos.z)).name
+	if core.get_item_group(below_name, "soil") == 0 and core.get_item_group(below_name, "sand") == 0 then
 		return false
 	end
 
-	local light = minetest.get_node_light(pos, 0.5)
+	local light = core.get_node_light(pos, 0.5)
 	if light <= 8 then
 		return false
 	end
@@ -31,14 +31,14 @@ end
 abstract_ferns.grow_tree_fern = function(pos)
 
 	local pos_aux = vector.offset(pos, 0,1,0)
-	local name = minetest.get_node(pos_aux).name
+	local name = core.get_node(pos_aux).name
 	if name ~= "air" and name ~= "ferns:sapling_tree_fern"
 			and name ~= "default:junglegrass" then
 		return
 	end
 
 	local size = math.random(1, 4) + math.random(1, 4)
-	if (size > 5) then
+	if size > 5 then
 		size = 10 - size
 	end
 	size = size + 1
@@ -46,18 +46,18 @@ abstract_ferns.grow_tree_fern = function(pos)
 
 	local i = 1
 	local brk = false
-	while (i < size) do
+	while i < size do
 		pos_aux.y = pos.y + i
-		name = minetest.get_node(pos_aux).name
+		name = core.get_node(pos_aux).name
 		if not (name == "air" or (i == 1 and name == "ferns:sapling_tree_fern")) then
 			brk = true
 			break
 		end
-		minetest.swap_node(vector.offset(pos, 0,i,0), { name = "ferns:fern_trunk" })
+		core.swap_node(vector.offset(pos, 0,i,0), { name = "ferns:fern_trunk" })
 		i = i + 1
 	end
 	if not brk then
-		minetest.swap_node(vector.offset(pos, 0,i-1,0), { name = crown })
+		core.swap_node(vector.offset(pos, 0,i-1,0), { name = crown })
 	end
 end
 
@@ -67,7 +67,7 @@ end
 
 -- TODO: Both of these nodes look the same?
 
-minetest.register_node("ferns:tree_fern_leaves", {
+core.register_node("ferns:tree_fern_leaves", {
 	description = S("Tree Fern Crown (Dicksonia)"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -103,7 +103,7 @@ minetest.register_node("ferns:tree_fern_leaves", {
 		fixed = {-7/16, -1/2, -7/16, 7/16, 0, 7/16},
 	},
 })
-minetest.register_node("ferns:tree_fern_leaves_02", {
+core.register_node("ferns:tree_fern_leaves_02", {
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
 	paramtype = "light",
@@ -138,7 +138,7 @@ minetest.register_node("ferns:tree_fern_leaves_02", {
 -----------------------------------------------------------------------------------------------
 -- FERN TRUNK
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:fern_trunk", {
+core.register_node("ferns:fern_trunk", {
 	description = S("Fern Trunk (Dicksonia)"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -159,11 +159,11 @@ minetest.register_node("ferns:fern_trunk", {
 	groups = {tree=1,choppy=2,oddly_breakable_by_hand=2,flammable=3,wood=1},
 	is_ground_content = false,
 	sounds = default.node_sound_wood_defaults(),
-	after_destruct = function(pos,oldnode)
-        local node = minetest.get_node(vector.offset(pos, 0,1,0))
+	after_destruct = function(pos)
+        local node = core.get_node(vector.offset(pos, 0,1,0))
         if node.name == "ferns:fern_trunk" then
-            minetest.dig_node(vector.offset(pos, 0,1,0))
-            minetest.add_item(pos,"ferns:fern_trunk")
+            core.dig_node(vector.offset(pos, 0,1,0))
+            core.add_item(pos,"ferns:fern_trunk")
         end
     end,
 })
@@ -171,7 +171,7 @@ minetest.register_node("ferns:fern_trunk", {
 -----------------------------------------------------------------------------------------------
 -- TREE FERN SAPLING
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:sapling_tree_fern", {
+core.register_node("ferns:sapling_tree_fern", {
 	description = S("Tree Fern Sapling (Dicksonia)"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -187,11 +187,11 @@ minetest.register_node("ferns:sapling_tree_fern", {
 	},
 })
 -- abm
-minetest.register_abm({
+core.register_abm({
 	nodenames = "ferns:sapling_tree_fern",
 	interval = 1000,
 	chance = 4,
-	action = function(pos, node, _, _)
+	action = function(pos)
 		if abstract_ferns.can_grow_tree_fern(pos) then
 			abstract_ferns.grow_tree_fern(vector.offset(pos, 0,-1,0))
 		end
@@ -203,7 +203,7 @@ minetest.register_abm({
 -----------------------------------------------------------------------------------------------
 
 -- in jungles
-minetest.register_decoration({
+core.register_decoration({
 	deco_type = "simple",
 	place_on = {
 		"default:dirt_with_grass",
@@ -223,7 +223,7 @@ minetest.register_decoration({
 })
 
 -- for oases & tropical beaches
-minetest.register_decoration({
+core.register_decoration({
 	deco_type = "simple",
 	place_on = {"default:sand"},
 	sidelen = 16,

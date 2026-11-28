@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Twig"
+msgstr "Zweig"
+
+msgid "Moss"
+msgstr "Moos"
+
+msgid "Moss with Fungus"
+msgstr "Moos mit Pilz"
+
+msgid "Twigs Block"
+msgstr "Zweigblock"
+
+msgid "Twigs Slab"
+msgstr "Zweigplatte"
+
+msgid "Twigs Roof"
+msgstr "Zweigdach"
+
+msgid "Twigs Roof Corner 1"
+msgstr "Zweigdachwinkel 1"
+
+msgid "Twigs Roof Corner 2"
+msgstr "Zweigdachwinkel 2"
+
+msgid "@1 Root"
+msgstr "Wurzel von @1"
+

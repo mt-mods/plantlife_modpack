@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Sickle"
+msgstr "Faucille"
+
+msgid "Cut Grass"
+msgstr "Herbe coupée"
+
+msgid "Hay"
+msgstr "Foin"
+
+msgid "Short Grass"
+msgstr "Herbes courtes"
+
+msgid "Juncus"
+msgstr "Joncs"
+
+msgid "Wet Reed"
+msgstr "Bloc de roseau humide"
+
+msgid "Wet Reed Slab"
+msgstr "Dalle en roseau humide"
+
+msgid "Wet Reed Roof"
+msgstr "Toit en roseau humide"
+
+msgid "Wet Reed Roof Corner 1"
+msgstr "Angle de toit en roseau humide 1"
+
+msgid "Wet Reed Roof Corner 2"
+msgstr "Angle de toit en roseau humide 2"
+
+msgid "Reed"
+msgstr "Roseau"
+
+msgid "Reed Slab"
+msgstr "Dalle en roseau"
+
+msgid "Reed Roof"
+msgstr "Toit en roseau"
+
+msgid "Reed Roof Corner 1"
+msgstr "Angle de toit en roseau 1"
+
+msgid "Reed Roof Corner 2"
+msgstr "Angle de toit en roseau 2"
+
+msgid "Reedmace"
+msgstr "Roseau"
+
+msgid "Reedmace, height: 1"
+msgstr "Roseau, 1 de hauteur"
+
+msgid "Reedmace, height: 2"
+msgstr "Roseau, 2 de hauteur"
+
+msgid "Reedmace, height: 3"
+msgstr "Roseau, 3 de hauteur"
+
+msgid "Reedmace, height: 3 & Spikes"
+msgstr "Roseau, 3 de hauteur avec panicules"
+

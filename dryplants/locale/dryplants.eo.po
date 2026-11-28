@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sickle"
+msgstr ""
+
+msgid "Cut Grass"
+msgstr "Tranĉita Herbenon"
+
+msgid "Hay"
+msgstr "Fojno"
+
+msgid "Short Grass"
+msgstr "Mallonga Herbo"
+
+msgid "Juncus"
+msgstr "Junko"
+
+msgid "Wet Reed"
+msgstr "Malseka Kano"
+
+msgid "Wet Reed Slab"
+msgstr "Slabo de Malseka Kano"
+
+msgid "Wet Reed Roof"
+msgstr "Tegmento de Malseka Kano"
+
+msgid "Wet Reed Roof Corner 1"
+msgstr "Tegmentangulo 1 de Malseka Kano"
+
+msgid "Wet Reed Roof Corner 2"
+msgstr "Tegmentangulo 2 de Malseka Kano"
+
+msgid "Reed"
+msgstr "Kano"
+
+msgid "Reed Slab"
+msgstr "Slabo de Kano"
+
+msgid "Reed Roof"
+msgstr "Tegmento de Kano"
+
+msgid "Reed Roof Corner 1"
+msgstr "Tegmentangulo 1 de Kano"
+
+msgid "Reed Roof Corner 2"
+msgstr "Tegmentangulo 2 de Kano"
+
+msgid "Reedmace"
+msgstr "Tifeo"
+
+msgid "Reedmace, height: 1"
+msgstr "Tifeo, alteco: 1"
+
+msgid "Reedmace, height: 2"
+msgstr "Tifeo, alteco: 2"
+
+msgid "Reedmace, height: 3"
+msgstr "Tifeo, alteco: 3"
+
+msgid "Reedmace, height: 3 & Spikes"
+msgstr "Tifeo, alteco: 3 & Pikiloj"
+

@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Fiddlehead"
+msgstr "Geigenkopf"
+
+msgid "Roasted Fiddlehead"
+msgstr "Gerösteter Geigenkopf"
+
+msgid "Fern Tuber"
+msgstr "Farnknolle"
+
+msgid "Roasted Fern Tuber"
+msgstr "Geröstete Farnknolle"
+
+msgid "Lady-fern (Athyrium)"
+msgstr "Frauenfarn (Athyrium)"
+
+msgid "Giant Tree Fern Leaves"
+msgstr "Riesige Baumfarnblätter"
+
+msgid "Giant Tree Fern Leave End"
+msgstr "Riesiges Baumfarnblattende"
+
+msgid "Giant Fern Trunk"
+msgstr "Riesiger Baumfarnstamm"
+
+msgid "Giant Tree Fern Sapling"
+msgstr "Riesiger Baumfarnsetzling"
+
+msgid "Tree Fern Crown (Dicksonia)"
+msgstr "Baumfarnkrone (Dicksonia)"
+
+msgid "Young Horsetail (Equisetum) @1"
+msgstr "Junger Schachtelhalm (Equisetum) @1"
+
+msgid "Horsetail (Equisetum)"
+msgstr "Schachtelhalm (Equisetum)"
+
+msgid "Horsetail (Equisetum) @1"
+msgstr " Schachtelhalm (Equisetum) @1"
+
+msgid "Fern Trunk (Dicksonia)"
+msgstr "Farnstamm (Dicksonia)"
+
+msgid "Tree Fern Sapling (Dicksonia)"
+msgstr "Baumfarnsetzling (Dicksonia)"
+

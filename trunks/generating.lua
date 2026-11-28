@@ -7,12 +7,12 @@
 local tree_and_fern_nodes = {"group:tree", "default:fern_1", "default:fern_2", "default:fern_3"}
 
 local function check_surroundings(pos, def)
-	if def.avoid_nodes and minetest.find_node_near(pos, def.avoid_radius, def.avoid_nodes) then
+	if def.avoid_nodes and core.find_node_near(pos, def.avoid_radius, def.avoid_nodes) then
 		return false
 	end
 	if def.near_nodes then
 		local size, vertical = def.near_nodes_size, def.near_nodes_vertical
-		local found = minetest.find_nodes_in_area(
+		local found = core.find_nodes_in_area(
 			vector.offset(pos, -size, -vertical, -size),
 			vector.offset(pos, size, vertical, size),
 			def.near_nodes
@@ -26,7 +26,7 @@ end
 
 local decorations = {}
 local function register_decoration(name, def, func)
-	minetest.register_decoration({
+	core.register_decoration({
 		name = "trunks:" .. name,
 		deco_type = "simple",
 		decoration = {"air"},
@@ -50,30 +50,30 @@ end
 local function filter_known(list)
 	local known = {}
 	for _, name in ipairs(list) do
-		if name:find("^group:") or minetest.registered_nodes[name] or minetest.registered_aliases[name] then
+		if name:find("^group:") or core.registered_nodes[name] or core.registered_aliases[name] then
 			known[#known + 1] = name
 		end
 	end
 	return known
 end
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
 	local ids = {}
 	for _, def in ipairs(decorations) do
-		def.id = minetest.get_decoration_id(def.name)
+		def.id = core.get_decoration_id(def.name)
 		if def.id then
 			ids[#ids + 1] = def.id
 		end
 	end
-	minetest.set_gen_notify("decoration", ids)
+	core.set_gen_notify("decoration", ids)
 
 	for _, def in ipairs(scans) do
 		def.nodes = filter_known(def.nodes)
 	end
 end)
 
-minetest.register_on_generated(function(minp, maxp)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function(minp, maxp)
+	local g = core.get_mapgen_object("gennotify")
 	for _, def in ipairs(decorations) do
 		local deco_locations = def.id and g["decoration#" .. def.id]
 		if deco_locations then
@@ -89,7 +89,7 @@ minetest.register_on_generated(function(minp, maxp)
 		local y_min = math.max(minp.y, def.y_min)
 		local y_max = math.min(maxp.y, def.y_max)
 		if y_max >= y_min and #def.nodes > 0 then
-			local positions = minetest.find_nodes_in_area(
+			local positions = core.find_nodes_in_area(
 				{x = minp.x, y = y_min, z = minp.z},
 				{x = maxp.x, y = y_max, z = maxp.z},
 				def.nodes
@@ -116,8 +116,8 @@ end)
 -----------------------------------------------------------------------------------------------
 
 function check_node_buildable_to(pos)
-	local node = minetest.get_node(pos)
-	local def = minetest.registered_nodes[node.name]
+	local node = core.get_node(pos)
+	local def = core.registered_nodes[node.name]
 	if def then
 		return def.buildable_to
 	end
@@ -138,7 +138,7 @@ abstract_trunks.place_twig = function(pos)
 
 --	small twigs
 	if twig_size <= 16 then
-		minetest.swap_node(right_here, {name="trunks:twig_"..math.random(1,4), param2=math.random(0,3)})
+		core.swap_node(right_here, {name="trunks:twig_"..math.random(1,4), param2=math.random(0,3)})
 	end
 --	big twig 1
 	if twig_size == 17 then
@@ -146,13 +146,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x+1,y=pos.y,z=pos.z})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_5"})
+				core.swap_node(right_here, {name="trunks:twig_5"})
 			end
 			if check_node_buildable_to(north_east) then
-				minetest.swap_node(north_east, {name="trunks:twig_7"})
+				core.swap_node(north_east, {name="trunks:twig_7"})
 			end
 			if check_node_buildable_to(east) then
-				minetest.swap_node(east,		  {name="trunks:twig_8"})
+				core.swap_node(east,		  {name="trunks:twig_8"})
 			end
 		end
 	elseif twig_size == 18 then
@@ -160,13 +160,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x,y=pos.y,z=pos.z-1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_5", param2=1})
+				core.swap_node(right_here, {name="trunks:twig_5", param2=1})
 			end
 			if check_node_buildable_to(south_east) then
-				minetest.swap_node(south_east, {name="trunks:twig_7", param2=1})
+				core.swap_node(south_east, {name="trunks:twig_7", param2=1})
 			end
 			if check_node_buildable_to(south) then
-				minetest.swap_node(south,	  {name="trunks:twig_8", param2=1})
+				core.swap_node(south,	  {name="trunks:twig_8", param2=1})
 			end
 		end
 	elseif twig_size == 19 then
@@ -174,13 +174,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x-1,y=pos.y,z=pos.z})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_5", param2=2})
+				core.swap_node(right_here, {name="trunks:twig_5", param2=2})
 			end
 			if check_node_buildable_to(south_west) then
-				minetest.swap_node(south_west, {name="trunks:twig_7", param2=2})
+				core.swap_node(south_west, {name="trunks:twig_7", param2=2})
 			end
 			if check_node_buildable_to(west) then
-				minetest.swap_node(west,		  {name="trunks:twig_8", param2=2})
+				core.swap_node(west,		  {name="trunks:twig_8", param2=2})
 			end
 		end
 	elseif twig_size == 20 then
@@ -188,13 +188,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x,y=pos.y,z=pos.z+1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_5", param2=3})
+				core.swap_node(right_here, {name="trunks:twig_5", param2=3})
 			end
 			if check_node_buildable_to(north_west) then
-				minetest.swap_node(north_west, {name="trunks:twig_7", param2=3})
+				core.swap_node(north_west, {name="trunks:twig_7", param2=3})
 			end
 			if check_node_buildable_to(north) then
-				minetest.swap_node(north,	  {name="trunks:twig_8", param2=3})
+				core.swap_node(north,	  {name="trunks:twig_8", param2=3})
 			end
 		end
 --	big twig 2
@@ -203,13 +203,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x+1,y=pos.y,z=pos.z+1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_9"})
+				core.swap_node(right_here, {name="trunks:twig_9"})
 			end
 			if check_node_buildable_to(north) then
-				minetest.swap_node(north,	  {name="trunks:twig_10"})
+				core.swap_node(north,	  {name="trunks:twig_10"})
 			end
 			if check_node_buildable_to(north_east) then
-				minetest.swap_node(north_east, {name="trunks:twig_11"})
+				core.swap_node(north_east, {name="trunks:twig_11"})
 			end
 		end
 	elseif twig_size == 22 then
@@ -217,13 +217,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x+1,y=pos.y,z=pos.z-1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_9", param2=1})
+				core.swap_node(right_here, {name="trunks:twig_9", param2=1})
 			end
 			if check_node_buildable_to(east) then
-				minetest.swap_node(east,		  {name="trunks:twig_10", param2=1})
+				core.swap_node(east,		  {name="trunks:twig_10", param2=1})
 			end
 			if check_node_buildable_to(south_east) then
-				minetest.swap_node(south_east, {name="trunks:twig_11", param2=1})
+				core.swap_node(south_east, {name="trunks:twig_11", param2=1})
 			end
 		end
 	elseif twig_size == 23 then
@@ -231,13 +231,13 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x-1,y=pos.y,z=pos.z-1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_9", param2=2})
+				core.swap_node(right_here, {name="trunks:twig_9", param2=2})
 			end
 			if check_node_buildable_to(south) then
-				minetest.swap_node(south,	  {name="trunks:twig_10", param2=2})
+				core.swap_node(south,	  {name="trunks:twig_10", param2=2})
 			end
 			if check_node_buildable_to(south_west) then
-				minetest.swap_node(south_west, {name="trunks:twig_11", param2=2})
+				core.swap_node(south_west, {name="trunks:twig_11", param2=2})
 			end
 		end
 	elseif twig_size == 24 then
@@ -245,17 +245,17 @@ abstract_trunks.place_twig = function(pos)
 			or check_node_buildable_to({x=pos.x-1,y=pos.y,z=pos.z+1})) then
 
 			if check_node_buildable_to(right_here) then
-				minetest.swap_node(right_here, {name="trunks:twig_9", param2=3})
+				core.swap_node(right_here, {name="trunks:twig_9", param2=3})
 			end
 			if check_node_buildable_to(west) then
-				minetest.swap_node(west,		  {name="trunks:twig_10", param2=3})
+				core.swap_node(west,		  {name="trunks:twig_10", param2=3})
 			end
 			if check_node_buildable_to(north_west) then
-				minetest.swap_node(north_west, {name="trunks:twig_11", param2=3})
+				core.swap_node(north_west, {name="trunks:twig_11", param2=3})
 			end
 		end
 	elseif twig_size <= 25 then
-		minetest.swap_node(right_here, {name="trunks:twig_"..math.random(12,13), param2=math.random(0,3)})
+		core.swap_node(right_here, {name="trunks:twig_"..math.random(12,13), param2=math.random(0,3)})
 	end
 end
 
@@ -313,12 +313,12 @@ for i in pairs(TRuNKS) do
 	local	TRuNK = TRuNKS[i][2]
 	local	NR =	TRuNKS[i][3]
 	local	trunkname = MoD..":"..TRuNK
-	if minetest.get_modpath(MoD) ~= nil
+	if core.get_modpath(MoD) ~= nil
 	and NR < 6 -- moretrees trunks allready have facedir
-	and minetest.registered_nodes[trunkname] then -- the node being called exists.
-			temptrunk = table.copy(minetest.registered_nodes[trunkname])
+	and core.registered_nodes[trunkname] then -- the node being called exists.
+			local temptrunk = table.copy(core.registered_nodes[trunkname])
 			temptrunk.paramtype2 = "facedir"
-			minetest.register_node(":"..trunkname, temptrunk)
+			core.register_node(":"..trunkname, temptrunk)
 	end
 end
 
@@ -344,71 +344,71 @@ abstract_trunks.place_trunk = function(pos)
 			if chance == NR then
 				local trunk_type = math.random(1,3)
 				if trunk_type == 1 then
-					if minetest.get_modpath(MoD) ~= nil then
-						minetest.swap_node(right_here, {name=MoD..":"..TRuNK})
+					if core.get_modpath(MoD) ~= nil then
+						core.swap_node(right_here, {name=MoD..":"..TRuNK})
 					else
-						minetest.swap_node(right_here, {name="default:tree"})
+						core.swap_node(right_here, {name="default:tree"})
 					end
 				elseif trunk_type == 2 then
-					if minetest.get_modpath(MoD) ~= nil then
+					if core.get_modpath(MoD) ~= nil then
 						if check_node_buildable_to(north) then
-							minetest.swap_node(north, {name=MoD..":"..TRuNK, param2=4})
+							core.swap_node(north, {name=MoD..":"..TRuNK, param2=4})
 						end
 
 						if length >= 4 and check_node_buildable_to(north2) then
-							minetest.swap_node(north2, {name=MoD..":"..TRuNK, param2=4})
+							core.swap_node(north2, {name=MoD..":"..TRuNK, param2=4})
 						end
 
-						minetest.swap_node(right_here, {name=MoD..":"..TRuNK, param2=4})
+						core.swap_node(right_here, {name=MoD..":"..TRuNK, param2=4})
 						if check_node_buildable_to(south) then
-							minetest.swap_node(south, {name=MoD..":"..TRuNK, param2=4})
+							core.swap_node(south, {name=MoD..":"..TRuNK, param2=4})
 						end
 						if length == 5 and check_node_buildable_to(south2) then
-							minetest.swap_node(south2, {name=MoD..":"..TRuNK, param2=4})
+							core.swap_node(south2, {name=MoD..":"..TRuNK, param2=4})
 						end
 					else
 						if check_node_buildable_to(north) then
-							minetest.swap_node(north, {name="default:tree", param2=4})
+							core.swap_node(north, {name="default:tree", param2=4})
 						end
 						if length >= 4 and check_node_buildable_to(north2) then
-							minetest.swap_node(north2, {name="default:tree", param2=4})
+							core.swap_node(north2, {name="default:tree", param2=4})
 						end
-						minetest.swap_node(right_here, {name="default:tree", param2=4})
+						core.swap_node(right_here, {name="default:tree", param2=4})
 						if check_node_buildable_to(south) then
-							minetest.swap_node(south, {name="default:tree", param2=4})
+							core.swap_node(south, {name="default:tree", param2=4})
 						end
 						if length == 5 and check_node_buildable_to(south2) then
-							minetest.swap_node(south2, {name="default:tree", param2=4})
+							core.swap_node(south2, {name="default:tree", param2=4})
 						end
 					end
 				elseif trunk_type == 3 then
-					if minetest.get_modpath(MoD) ~= nil then
+					if core.get_modpath(MoD) ~= nil then
 						if check_node_buildable_to(west) then
-							minetest.swap_node(west, {name=MoD..":"..TRuNK, param2=12})
+							core.swap_node(west, {name=MoD..":"..TRuNK, param2=12})
 						end
 						if length >= 4 and check_node_buildable_to(west2) then
-							minetest.swap_node(west2, {name=MoD..":"..TRuNK, param2=12})
+							core.swap_node(west2, {name=MoD..":"..TRuNK, param2=12})
 						end
-						minetest.swap_node(right_here, {name=MoD..":"..TRuNK, param2=12})
+						core.swap_node(right_here, {name=MoD..":"..TRuNK, param2=12})
 						if check_node_buildable_to(east) then
-							minetest.swap_node(east, {name=MoD..":"..TRuNK, param2=12})
+							core.swap_node(east, {name=MoD..":"..TRuNK, param2=12})
 						end
 						if length == 5 and check_node_buildable_to(east2) then
-							minetest.swap_node(east2, {name=MoD..":"..TRuNK, param2=12})
+							core.swap_node(east2, {name=MoD..":"..TRuNK, param2=12})
 						end
 					else
 						if check_node_buildable_to(west) then
-							minetest.swap_node(west, {name="default:tree", param2=12})
+							core.swap_node(west, {name="default:tree", param2=12})
 						end
 						if length >= 4 and check_node_buildable_to(west2) then
-							minetest.swap_node(west2, {name="default:tree", param2=12})
+							core.swap_node(west2, {name="default:tree", param2=12})
 						end
-						minetest.swap_node(right_here, {name="default:tree", param2=12})
+						core.swap_node(right_here, {name="default:tree", param2=12})
 						if check_node_buildable_to(east) then
-							minetest.swap_node(east, {name="default:tree", param2=12})
+							core.swap_node(east, {name="default:tree", param2=12})
 						end
 						if length == 5 and check_node_buildable_to(east2) then
-							minetest.swap_node(east2, {name="default:tree", param2=12})
+							core.swap_node(east2, {name="default:tree", param2=12})
 						end
 					end
 				end
@@ -439,9 +439,9 @@ abstract_trunks.grow_moss_on_ground = function(pos)
 	local rot = math.random(0,3)
 
 	if moss_type == 1 then
-		minetest.swap_node(on_ground, {name="trunks:moss_with_fungus_"..rot, param2=1})
+		core.swap_node(on_ground, {name="trunks:moss_with_fungus_"..rot, param2=1})
 	else
-		minetest.swap_node(on_ground, {name="trunks:moss_plain_"..rot, param2=1})
+		core.swap_node(on_ground, {name="trunks:moss_plain_"..rot, param2=1})
 	end
 
 end
@@ -472,45 +472,45 @@ abstract_trunks.grow_moss_on_trunk = function(pos)
 			local moss_type = math.random(1,41)
 			local rot = math.random(0,3)
 			if moss_type == 1 then
-				minetest.swap_node(on_ground, {name="trunks:moss_with_fungus_"..rot, param2=1})
+				core.swap_node(on_ground, {name="trunks:moss_with_fungus_"..rot, param2=1})
 			elseif moss_type < 22 then
-				minetest.swap_node(on_ground, {name="trunks:moss_plain_"..rot, param2=1})
+				core.swap_node(on_ground, {name="trunks:moss_plain_"..rot, param2=1})
 			end
 		end
 		if check_node_buildable_to(at_side_n) then
 			local moss_type = math.random(1,31) -- cliche of more moss at north
 			local rot = math.random(0,3)
 			if moss_type == 1 then
-				minetest.swap_node(at_side_n, {name="trunks:moss_with_fungus_"..rot, param2=5})
+				core.swap_node(at_side_n, {name="trunks:moss_with_fungus_"..rot, param2=5})
 			elseif moss_type < 22 then
-				minetest.swap_node(at_side_n, {name="trunks:moss_plain_"..rot, param2=5})
+				core.swap_node(at_side_n, {name="trunks:moss_plain_"..rot, param2=5})
 			end
 		end
 		if check_node_buildable_to(at_side_e) then
 			local moss_type = math.random(1,41)
 			local rot = math.random(0,3)
 			if moss_type == 1 then
-				minetest.swap_node(at_side_e, {name="trunks:moss_with_fungus_"..rot, param2=3})
+				core.swap_node(at_side_e, {name="trunks:moss_with_fungus_"..rot, param2=3})
 			elseif moss_type < 22 then
-				minetest.swap_node(at_side_e, {name="trunks:moss_plain_"..rot, param2=3})
+				core.swap_node(at_side_e, {name="trunks:moss_plain_"..rot, param2=3})
 			end
 		end
 		if check_node_buildable_to(at_side_s) then
 			local moss_type = math.random(1,41)
 			local rot = math.random(0,3)
 			if moss_type == 1 then
-				minetest.swap_node(at_side_s, {name="trunks:moss_with_fungus_"..rot, param2=4})
+				core.swap_node(at_side_s, {name="trunks:moss_with_fungus_"..rot, param2=4})
 			elseif moss_type < 22 then
-				minetest.swap_node(at_side_s, {name="trunks:moss_plain_"..rot, param2=4})
+				core.swap_node(at_side_s, {name="trunks:moss_plain_"..rot, param2=4})
 			end
 		end
 		if check_node_buildable_to(at_side_w) then
 			local moss_type = math.random(1,41)
 			local rot = math.random(0,3)
 			if moss_type == 1 then
-				minetest.swap_node(at_side_w, {name="trunks:moss_with_fungus_"..rot, param2=2})
+				core.swap_node(at_side_w, {name="trunks:moss_with_fungus_"..rot, param2=2})
 			elseif moss_type < 22 then
-				minetest.swap_node(at_side_w, {name="trunks:moss_plain_"..rot, param2=2})
+				core.swap_node(at_side_w, {name="trunks:moss_plain_"..rot, param2=2})
 			end
 		end
 	--end
@@ -554,27 +554,27 @@ abstract_trunks.grow_roots = function(pos)
 	local south		= {x=pos.x  , y=pos.y  , z=pos.z-1}
 	local west			= {x=pos.x-1, y=pos.y  , z=pos.z  }
 
-	local node_here		= minetest.get_node(right_here)
-	local node_below	= minetest.get_node(below)
+	local node_here		= core.get_node(right_here)
+	local node_below	= core.get_node(below)
 
 	for i in pairs(TRuNKS) do
 		local	MoD =			TRuNKS[i][1]
 		local	TRuNK =			TRuNKS[i][2]
-		if minetest.get_modpath(MoD) ~= nil
+		if core.get_modpath(MoD) ~= nil
 		and node_here.name == MoD..":"..TRuNK
 		and string.find(node_below.name, "dirt")
 		and node_here.param2 == 0 then
 			if check_node_buildable_to(north) then
-				minetest.swap_node(north, {name="trunks:"..TRuNK.."root", param2=2})
+				core.swap_node(north, {name="trunks:"..TRuNK.."root", param2=2})
 			end
 			if check_node_buildable_to(east) then
-				minetest.swap_node(east, {name="trunks:"..TRuNK.."root", param2=3})
+				core.swap_node(east, {name="trunks:"..TRuNK.."root", param2=3})
 			end
 			if check_node_buildable_to(south) then
-				minetest.swap_node(south, {name="trunks:"..TRuNK.."root", param2=0})
+				core.swap_node(south, {name="trunks:"..TRuNK.."root", param2=0})
 			end
 			if check_node_buildable_to(west) then
-				minetest.swap_node(west, {name="trunks:"..TRuNK.."root", param2=1})
+				core.swap_node(west, {name="trunks:"..TRuNK.."root", param2=1})
 			end
 		end
 	end

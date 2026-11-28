@@ -7,12 +7,12 @@
 -- Branch textures created by Neuromancer.
 
 -- support for i18n
-local S = minetest.get_translator("bushes")
+local S = core.get_translator("bushes")
 
-local bush_rarity = minetest.settings:get("bushes.bush_rarity") or 0.008
-local youngtree_rarity = minetest.settings:get("youngtree.bush_rarity") or 0.006
+local bush_rarity = core.settings:get("bushes.bush_rarity") or 0.008
+local youngtree_rarity = core.settings:get("youngtree.bush_rarity") or 0.006
 
-minetest.register_node("bushes:youngtree2_bottom", {
+core.register_node("bushes:youngtree2_bottom", {
 	description = S("Young Tree 2 (bottom)"),
 	drawtype="nodebox",
 	tiles = {"bushes_youngtree2trunk.png"},
@@ -36,7 +36,7 @@ local BushBranchCenter = { {1,1}, {3,2} }
 for i in pairs(BushBranchCenter) do
 	local Num = BushBranchCenter[i][1]
 	local TexNum = BushBranchCenter[i][2]
-	minetest.register_node("bushes:bushbranches"..Num, {
+	core.register_node("bushes:bushbranches"..Num, {
 		description = S("Bush Branches @1", Num),
 		drawtype = "nodebox",
 		tiles = {
@@ -75,7 +75,7 @@ local BushBranchSide = { {2,1}, {4,2} }
 for i in pairs(BushBranchSide) do
 	local Num = BushBranchSide[i][1]
 	local TexNum = BushBranchSide[i][2]
-	minetest.register_node("bushes:bushbranches"..Num, {
+	core.register_node("bushes:bushbranches"..Num, {
 		description = S("Bush Branches @1", Num),
 		drawtype = "nodebox",
 		tiles = {
@@ -119,7 +119,7 @@ end
 local BushLeafNode = { {1}, {2}}
 for i in pairs(BushLeafNode) do
 	local Num = BushLeafNode[i][1]
-	minetest.register_node("bushes:BushLeaves"..Num, {
+	core.register_node("bushes:BushLeaves"..Num, {
 		description = S("Bush Leaves @1", Num),
 		drawtype = "allfaces_optional",
 		tiles = {"bushes_leaves_"..Num..".png"},
@@ -156,22 +156,22 @@ local function grow_bush_node(pos, dir, leaf_type)
 		dir = 1
 	end
 
-	local nodename = minetest.get_node(right_here).name
+	local nodename = core.get_node(right_here).name
 	if nodename == "air" or nodename == "default:junglegrass" then -- instead of check_air = true,
-		minetest.swap_node(right_here, {name="bushes:bushbranches"..bush_branch_type , param2=dir})
-		minetest.swap_node(above_right_here, {name="bushes:BushLeaves"..leaf_type})
+		core.swap_node(right_here, {name="bushes:bushbranches"..bush_branch_type , param2=dir})
+		core.swap_node(above_right_here, {name="bushes:BushLeaves"..leaf_type})
 
 		local chance_of_high_leaves = math.random(1,10)
 		if chance_of_high_leaves > 5 then
 			local two_above_right_here = {x=pos.x, y=pos.y+3, z=pos.z}
-			minetest.swap_node(two_above_right_here, {name="bushes:BushLeaves"..leaf_type})
+			core.swap_node(two_above_right_here, {name="bushes:BushLeaves"..leaf_type})
 		end
 	end
 end
 
 local function grow_bush(pos)
 	-- replace possible grass nodes
-	minetest.swap_node({x=pos.x, y=pos.y+1, z=pos.z}, {name="air"})
+	core.swap_node({x=pos.x, y=pos.y+1, z=pos.z}, {name="air"})
 
 	local leaf_type = math.random(1,2)
 	local bush_side_height = math.random(0,1)
@@ -203,7 +203,7 @@ local function grow_bush(pos)
 	grow_bush_node(pos,5,leaf_type)
 end
 
-minetest.register_decoration({
+core.register_decoration({
 	name = "bushes:bush",
 	decoration = {
 		"air"
@@ -226,13 +226,13 @@ minetest.register_decoration({
 	if other mods clear the registered decorations
 ]]
 local did
-minetest.register_on_mods_loaded(function()
-	did = minetest.get_decoration_id("bushes:bush")
-	minetest.set_gen_notify("decoration", {did})
+core.register_on_mods_loaded(function()
+	did = core.get_decoration_id("bushes:bush")
+	core.set_gen_notify("decoration", {did})
 end)
 
-minetest.register_on_generated(function(minp, maxp, blockseed)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function()
+	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 
 	local deco_locations = g["decoration#" .. did] or {}
@@ -252,18 +252,18 @@ local function grow_youngtree_node2(pos, height)
 	local two_above_right_here = {x=pos.x, y=pos.y+3, z=pos.z}
 	local three_above_right_here = {x=pos.x, y=pos.y+4, z=pos.z}
 
-	local nodename = minetest.get_node(right_here).name
+	local nodename = core.get_node(right_here).name
 	if nodename == "air" or nodename == "default:junglegrass" then -- instead of check_air = true,
 		if height == 4 then
 			local two_above_right_here_south = {x=pos.x, y=pos.y+3, z=pos.z-1}
 			local three_above_right_here_south = {x=pos.x, y=pos.y+4, z=pos.z-1}
 
-			minetest.swap_node(right_here, {name="bushes:youngtree2_bottom"})
-			minetest.swap_node(above_right_here, {name="bushes:youngtree2_bottom"})
-			minetest.swap_node(two_above_right_here, {name="bushes:bushbranches2"	, param2=2})
-			minetest.swap_node(two_above_right_here_south, {name="bushes:bushbranches2"	, param2=0})
-			minetest.swap_node(three_above_right_here, {name="bushes:BushLeaves1" })
-			minetest.swap_node(three_above_right_here_south, {name="bushes:BushLeaves1" })
+			core.swap_node(right_here, {name="bushes:youngtree2_bottom"})
+			core.swap_node(above_right_here, {name="bushes:youngtree2_bottom"})
+			core.swap_node(two_above_right_here, {name="bushes:bushbranches2"	, param2=2})
+			core.swap_node(two_above_right_here_south, {name="bushes:bushbranches2"	, param2=0})
+			core.swap_node(three_above_right_here, {name="bushes:BushLeaves1" })
+			core.swap_node(three_above_right_here_south, {name="bushes:BushLeaves1" })
 		end
 	end
 end
@@ -273,7 +273,7 @@ local function grow_youngtree2(pos)
 	grow_youngtree_node2(pos,height)
 end
 
-minetest.register_decoration({
+core.register_decoration({
 	name = "bushes:youngtree",
 	decoration = {
 		"air"
@@ -296,13 +296,13 @@ minetest.register_decoration({
 	if other mods clear the registered decorations
 ]]
 local did2
-minetest.register_on_mods_loaded(function()
-	did2 = minetest.get_decoration_id("bushes:youngtree")
-	minetest.set_gen_notify("decoration", {did2})
+core.register_on_mods_loaded(function()
+	did2 = core.get_decoration_id("bushes:youngtree")
+	core.set_gen_notify("decoration", {did2})
 end)
 
-minetest.register_on_generated(function(minp, maxp, blockseed)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function()
+	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 
 	local deco_locations = g["decoration#" .. did2] or {}

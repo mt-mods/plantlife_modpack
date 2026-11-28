@@ -9,7 +9,7 @@
 -----------------------------------------------------------------------------------------------
 
 -- support for i18n
-local S = minetest.get_translator("ferns")
+local S = core.get_translator("ferns")
 -----------------------------------------------------------------------------------------------
 -- HORSETAIL  (EQUISETUM)
 -----------------------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ local function create_nodes()
 
 		if i == 1 then
 			node_desc = S("Young Horsetail (Equisetum) @1", 1)
-			node_on_use = minetest.item_eat(1) -- young ones edible https://en.wikipedia.org/wiki/Equisetum
+			node_on_use = core.item_eat(1) -- young ones edible https://en.wikipedia.org/wiki/Equisetum
 			node_drop = node_name
 		elseif i == 4 then
 			node_desc = S("Horsetail (Equisetum)")
@@ -43,7 +43,7 @@ local function create_nodes()
 
 		node_names[i] = node_name
 
-		minetest.register_node(node_name, {
+		core.register_node(node_name, {
 			description = node_desc,
 			drawtype = "plantlike",
 			paramtype = "light",
@@ -73,7 +73,7 @@ create_nodes()
 -- Generating
 -----------------------------------------------------------------------------------------------
 
-minetest.register_decoration({ -- near trees (woodlands)
+core.register_decoration({ -- near trees (woodlands)
 	decoration = node_names,
 	deco_type = "simple",
 	flags = "all_floors",
@@ -97,7 +97,7 @@ minetest.register_decoration({ -- near trees (woodlands)
 	fill_ratio = 0.1,
 })
 
-minetest.register_decoration({ -- near trees (woodlands)
+core.register_decoration({ -- near trees (woodlands)
 	decoration = node_names,
 	deco_type = "simple",
 	flags = "all_floors",

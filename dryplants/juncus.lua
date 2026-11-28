@@ -1,21 +1,21 @@
 -- support for i18n
-local S = minetest.get_translator("dryplants")
+local S = core.get_translator("dryplants")
 
 local function grow_juncus(pos)
 	local juncus_type = math.random(2,3)
 	local right_here = {x=pos.x, y=pos.y+1, z=pos.z}
 
-	local nodename = minetest.get_node(right_here).name
+	local nodename = core.get_node(right_here).name
 	if nodename == "air" or nodename == "default:junglegrass" then
 		if juncus_type == 2 then
-			minetest.swap_node(right_here, {name="dryplants:juncus_02"})
+			core.swap_node(right_here, {name="dryplants:juncus_02"})
 		else
-			minetest.swap_node(right_here, {name="dryplants:juncus"})
+			core.swap_node(right_here, {name="dryplants:juncus"})
 		end
 	end
 end
 
-minetest.register_node("dryplants:juncus", {
+core.register_node("dryplants:juncus", {
 	description = S("Juncus"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -42,27 +42,27 @@ minetest.register_node("dryplants:juncus", {
 		end
 
 		local playername = placer:get_player_name()
-		if minetest.is_protected(pointed_thing.above, playername) or
-			minetest.is_protected(pointed_thing.under, playername) then
-			minetest.chat_send_player(playername, "Someone else owns that spot.")
+		if core.is_protected(pointed_thing.above, playername) or
+			core.is_protected(pointed_thing.under, playername) then
+			core.chat_send_player(playername, "Someone else owns that spot.")
 			return
 		end
 		local pos = pointed_thing.under
 		local juncus_type = math.random(2,3)
 		local right_here = {x=pos.x, y=pos.y+1, z=pos.z}
 		if juncus_type == 2 then
-			minetest.swap_node(right_here, {name="dryplants:juncus_02"})
+			core.swap_node(right_here, {name="dryplants:juncus_02"})
 		else
-			minetest.swap_node(right_here, {name="dryplants:juncus"})
+			core.swap_node(right_here, {name="dryplants:juncus"})
 		end
-		if not minetest.is_creative_enabled(playername) then
+		if not core.is_creative_enabled(playername) then
 			itemstack:take_item()
 		end
 		return itemstack
 	end,
 })
 
-minetest.register_node("dryplants:juncus_02", {
+core.register_node("dryplants:juncus_02", {
 	description = S("Juncus"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -88,7 +88,7 @@ minetest.register_node("dryplants:juncus_02", {
 -- GENERATE SMALL JUNCUS
 -----------------------------------------------------------------------------------------------
 -- near water or swamp
-minetest.register_decoration({
+core.register_decoration({
 	name = "dryplants:juncus_water",
 	decoration = {"air"},
 	fill_ratio = 0.16,
@@ -112,7 +112,7 @@ minetest.register_decoration({
 })
 
 -- at dunes/beach
-minetest.register_decoration({
+core.register_decoration({
 	name = "dryplants:juncus_beach",
 	decoration = {"air"},
 	fill_ratio = 0.08,
@@ -129,14 +129,14 @@ minetest.register_decoration({
 })
 
 local did, did2
-minetest.register_on_mods_loaded(function()
-	did = minetest.get_decoration_id("dryplants:juncus_water")
-	did2 = minetest.get_decoration_id("dryplants:juncus_beach")
-	minetest.set_gen_notify("decoration", {did, did2})
+core.register_on_mods_loaded(function()
+	did = core.get_decoration_id("dryplants:juncus_water")
+	did2 = core.get_decoration_id("dryplants:juncus_beach")
+	core.set_gen_notify("decoration", {did, did2})
 end)
 
-minetest.register_on_generated(function(minp, maxp, blockseed)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function()
+	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 
 	local deco_locations_1 = g["decoration#" .. did] or {}

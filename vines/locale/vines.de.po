@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Vines"
+msgstr "Ranken"
+
+msgid "Matured"
+msgstr "Gereifte"
+
+msgid "Rope"
+msgstr "Seil"
+
+msgid "Shears"
+msgstr "Schere"
+
+msgid "Roots"
+msgstr "Wurzeln"
+
+msgid "Jungle Vines"
+msgstr "Dschungelranken"
+
+msgid "Willow Vines"
+msgstr "Weidenranken"
+

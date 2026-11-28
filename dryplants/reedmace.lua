@@ -8,7 +8,7 @@
 -- The seed hairs were used by some Native American groups as tinder for starting fires
 
 -- support for i18n
-local S = minetest.get_translator("dryplants")
+local S = core.get_translator("dryplants")
 
 -----------------------------------------------------------------------------------------------
 -- REEDMACE SHAPES
@@ -21,22 +21,24 @@ local function grow_reedmace(pos)
 	local pos_02 = {x = pos.x, y = pos.y + 2, z = pos.z}
 	local pos_03 = {x = pos.x, y = pos.y + 3, z = pos.z}
 
-	local nodename = minetest.get_node(pos_01).name
+	local nodename = core.get_node(pos_01).name
 	if nodename == "air"  -- bug fix
 	or nodename == "dryplants:reedmace_sapling" then
-		if minetest.get_node(pos_02).name ~= "air" then
-			minetest.swap_node(pos_01, {name="dryplants:reedmace_top"})
-		elseif minetest.get_node(pos_03).name ~= "air" then
-			minetest.swap_node(pos_01, {name="dryplants:reedmace_height_2"})
-		elseif size == 1 then
-			minetest.swap_node(pos_01, {name="dryplants:reedmace_top"})
+		-- limit the height to the free space above
+		if core.get_node(pos_02).name ~= "air" then
+			size = 1
+		elseif core.get_node(pos_03).name ~= "air" then
+			size = 2
+		end
+		if size == 1 then
+			core.swap_node(pos_01, {name="dryplants:reedmace_top"})
 		elseif size == 2 then
-			minetest.swap_node(pos_01, {name="dryplants:reedmace_height_2"})
+			core.swap_node(pos_01, {name="dryplants:reedmace_height_2"})
 		elseif size == 3 then
 			if spikes == 1 then
-				minetest.swap_node(pos_01, {name="dryplants:reedmace_height_3_spikes"})
+				core.swap_node(pos_01, {name="dryplants:reedmace_height_3_spikes"})
 			else
-				minetest.swap_node(pos_01, {name="dryplants:reedmace_height_3"})
+				core.swap_node(pos_01, {name="dryplants:reedmace_height_3"})
 			end
 		end
 	end
@@ -50,22 +52,24 @@ local function grow_reedmace_water(pos)
 	local pos_03 = {x = pos.x, y = pos.y + 3, z = pos.z}
 	local pos_04 = {x = pos.x, y = pos.y + 4, z = pos.z}
 
-	minetest.add_entity(pos_01, "dryplants:reedmace_water_entity")
+	core.add_entity(pos_01, "dryplants:reedmace_water_entity")
 
-	if minetest.get_node(pos_02).name == "air" then -- bug fix
-		if minetest.get_node(pos_03).name ~= "air" then
-			minetest.swap_node(pos_02, {name="dryplants:reedmace_top"})
-		elseif minetest.get_node(pos_04).name ~= "air" then
-			minetest.swap_node(pos_02, {name="dryplants:reedmace_height_2"})
-		elseif size == 1 then
-			minetest.swap_node(pos_02, {name="dryplants:reedmace_top"})
+	if core.get_node(pos_02).name == "air" then -- bug fix
+		-- limit the height to the free space above
+		if core.get_node(pos_03).name ~= "air" then
+			size = 1
+		elseif core.get_node(pos_04).name ~= "air" then
+			size = 2
+		end
+		if size == 1 then
+			core.swap_node(pos_02, {name="dryplants:reedmace_top"})
 		elseif size == 2 then
-			minetest.swap_node(pos_02, {name="dryplants:reedmace_height_2"})
+			core.swap_node(pos_02, {name="dryplants:reedmace_height_2"})
 		elseif size == 3 then
 			if spikes == 1 then
-				minetest.swap_node(pos_02, {name="dryplants:reedmace_height_3_spikes"})
+				core.swap_node(pos_02, {name="dryplants:reedmace_height_3_spikes"})
 			else
-				minetest.swap_node(pos_02, {name="dryplants:reedmace_height_3"})
+				core.swap_node(pos_02, {name="dryplants:reedmace_height_3"})
 			end
 		end
 	end
@@ -76,7 +80,7 @@ abstract_dryplants.grow_reedmace = grow_reedmace -- compatibility
 -----------------------------------------------------------------------------------------------
 -- REEDMACE SPIKES
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_spikes", {
+core.register_node("dryplants:reedmace_spikes", {
 	description = S("Reedmace"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -99,7 +103,7 @@ minetest.register_node("dryplants:reedmace_spikes", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE height: 1
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_top", {
+core.register_node("dryplants:reedmace_top", {
 	description = S("Reedmace, height: 1"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -122,7 +126,7 @@ minetest.register_node("dryplants:reedmace_top", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE height: 2
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_height_2", {
+core.register_node("dryplants:reedmace_height_2", {
 	description = S("Reedmace, height: 2"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -146,7 +150,7 @@ minetest.register_node("dryplants:reedmace_height_2", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE height: 3
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_height_3", {
+core.register_node("dryplants:reedmace_height_3", {
 	description = S("Reedmace, height: 3"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -170,7 +174,7 @@ minetest.register_node("dryplants:reedmace_height_3", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE height: 3 & Spikes
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_height_3_spikes", {
+core.register_node("dryplants:reedmace_height_3_spikes", {
 	description = S("Reedmace, height: 3 & Spikes"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(8),
@@ -194,7 +198,7 @@ minetest.register_node("dryplants:reedmace_height_3_spikes", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE STEMS
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace", {
+core.register_node("dryplants:reedmace", {
 	description = S("Reedmace"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -213,19 +217,19 @@ minetest.register_node("dryplants:reedmace", {
 		type = "fixed",
 		fixed = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3}
 	},
-	after_destruct = function(pos,oldnode)
-        local node = minetest.get_node({x=pos.x,y=pos.y+1,z=pos.z})
+	after_destruct = function(pos)
+        local node = core.get_node({x=pos.x,y=pos.y+1,z=pos.z})
         if node.name == "dryplants:reedmace_top"
 		or node.name == "dryplants:reedmace_spikes" then
-            minetest.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
-            minetest.add_item(pos,"dryplants:reedmace_sapling")
+            core.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
+            core.add_item(pos,"dryplants:reedmace_sapling")
         end
     end,
 })
 -----------------------------------------------------------------------------------------------
 -- REEDMACE BOTTOM
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_bottom", {
+core.register_node("dryplants:reedmace_bottom", {
 	description = S("Reedmace"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -244,20 +248,20 @@ minetest.register_node("dryplants:reedmace_bottom", {
 		type = "fixed",
 		fixed = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3}
 	},
-	after_destruct = function(pos,oldnode)
-        local node = minetest.get_node({x=pos.x,y=pos.y+1,z=pos.z})
+	after_destruct = function(pos)
+        local node = core.get_node({x=pos.x,y=pos.y+1,z=pos.z})
         if node.name == "dryplants:reedmace"
 		or node.name == "dryplants:reedmace_top"
 		or node.name == "dryplants:reedmace_spikes" then
-            minetest.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
-            minetest.add_item(pos,"dryplants:reedmace_sapling")
+            core.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
+            core.add_item(pos,"dryplants:reedmace_sapling")
         end
     end,
 })
 -----------------------------------------------------------------------------------------------
 -- REEDMACE "SAPLING" (the drop from the above)
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_sapling", {
+core.register_node("dryplants:reedmace_sapling", {
 	description = S("Reedmace"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -277,19 +281,19 @@ minetest.register_node("dryplants:reedmace_sapling", {
 	},
 })
 -- abm
-minetest.register_abm({
+core.register_abm({
 	nodenames = "dryplants:reedmace_sapling",
 	interval = 600,
 	chance = 100/5,
-	action = function(pos, node, _, _)
-		if string.find(minetest.get_node({x = pos.x + 1, y = pos.y, z = pos.z	 }).name, "default:water")
-		or string.find(minetest.get_node({x = pos.x,	 y = pos.y, z = pos.z + 1}).name, "default:water")
-		or string.find(minetest.get_node({x = pos.x - 1, y = pos.y, z = pos.z	 }).name, "default:water")
-		or string.find(minetest.get_node({x = pos.x,	 y = pos.y, z = pos.z - 1}).name, "default:water") then
-			if minetest.get_node({x = pos.x, y = pos.y + 1, z = pos.z}).name == "air" then
+	action = function(pos)
+		if string.find(core.get_node({x = pos.x + 1, y = pos.y, z = pos.z	 }).name, "default:water")
+		or string.find(core.get_node({x = pos.x,	 y = pos.y, z = pos.z + 1}).name, "default:water")
+		or string.find(core.get_node({x = pos.x - 1, y = pos.y, z = pos.z	 }).name, "default:water")
+		or string.find(core.get_node({x = pos.x,	 y = pos.y, z = pos.z - 1}).name, "default:water") then
+			if core.get_node({x = pos.x, y = pos.y + 1, z = pos.z}).name == "air" then
 				grow_reedmace_water({x = pos.x, y = pos.y - 1, z = pos.z})
 			end
-			minetest.swap_node({x=pos.x, y=pos.y, z=pos.z}, {name="default:water_source"})
+			core.swap_node({x=pos.x, y=pos.y, z=pos.z}, {name="default:water_source"})
 		else
 			grow_reedmace({x = pos.x, y = pos.y - 1, z = pos.z})
 		end
@@ -298,7 +302,7 @@ minetest.register_abm({
 -----------------------------------------------------------------------------------------------
 -- REEDMACE WATER (for entity)
 -----------------------------------------------------------------------------------------------
-minetest.register_node("dryplants:reedmace_water", {
+core.register_node("dryplants:reedmace_water", {
 	description = S("Reedmace"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -313,7 +317,7 @@ minetest.register_node("dryplants:reedmace_water", {
 -----------------------------------------------------------------------------------------------
 -- REEDMACE WATER ENTITY
 -----------------------------------------------------------------------------------------------
-minetest.register_entity("dryplants:reedmace_water_entity",{
+core.register_entity("dryplants:reedmace_water_entity",{
 	initial_properties = {
 		visual = "mesh",
 		mesh = "plantlike.obj",
@@ -323,7 +327,7 @@ minetest.register_entity("dryplants:reedmace_water_entity",{
 	},
 	on_punch = function(self, puncher)
 		if puncher:is_player() and puncher:get_inventory() then
-			if not minetest.is_creative_enabled(puncher:get_player_name()) then
+			if not core.is_creative_enabled(puncher:get_player_name()) then
 				puncher:get_inventory():add_item("main", "dryplants:reedmace_sapling")
 			end
 			self.object:remove()
@@ -334,7 +338,7 @@ minetest.register_entity("dryplants:reedmace_water_entity",{
 -- GENERATE REEDMACE
 -----------------------------------------------------------------------------------------------
 -- near water or swamp
-minetest.register_decoration({
+core.register_decoration({
 	name = "dryplants:reedmace_swamp",
 	decoration = {"air"},
 	fill_ratio = 0.05,
@@ -359,7 +363,7 @@ minetest.register_decoration({
 })
 
 -- in water
-minetest.register_decoration({
+core.register_decoration({
 	name = "dryplants:reedmace_water",
 	decoration = {"air"},
 	fill_ratio = "0.01",
@@ -383,7 +387,7 @@ minetest.register_decoration({
 })
 
 -- for oases & tropical beaches & tropical swamps
-minetest.register_decoration({
+core.register_decoration({
 	name = "dryplants:reedmace_beach",
 	decoration = {"air"},
 	fill_ratio = 0.05,
@@ -406,15 +410,15 @@ minetest.register_decoration({
 })
 
 local did, did2, did3
-minetest.register_on_mods_loaded(function()
-	did = minetest.get_decoration_id("dryplants:reedmace_swamp")
-	did2 = minetest.get_decoration_id("dryplants:reedmace_water")
-	did3 = minetest.get_decoration_id("dryplants:reedmace_beach")
-	minetest.set_gen_notify("decoration", {did, did2, did3})
+core.register_on_mods_loaded(function()
+	did = core.get_decoration_id("dryplants:reedmace_swamp")
+	did2 = core.get_decoration_id("dryplants:reedmace_water")
+	did3 = core.get_decoration_id("dryplants:reedmace_beach")
+	core.set_gen_notify("decoration", {did, did2, did3})
 end)
 
-minetest.register_on_generated(function(minp, maxp, blockseed)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function()
+	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 
 	local deco_locations_1 = g["decoration#" .. did] or {}
@@ -433,8 +437,8 @@ minetest.register_on_generated(function(minp, maxp, blockseed)
 	end
 end)
 
-minetest.register_on_generated(function(minp, maxp, blockseed)
-	local g = minetest.get_mapgen_object("gennotify")
+core.register_on_generated(function()
+	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 
 	local deco_locations_2 = g["decoration#" .. did2] or {}

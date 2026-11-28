@@ -8,21 +8,21 @@
 -----------------------------------------------------------------------------------------------
 
 -- support for i18n
-local S = minetest.get_translator("ferns")
+local S = core.get_translator("ferns")
 -- lot of code, lot to load
 
 function abstract_ferns.can_grow_giant_tree_fern(pos)
-	local node_name = minetest.get_node(pos).name
+	local node_name = core.get_node(pos).name
 	if node_name ~= "air" and node_name ~= "ferns:sapling_giant_tree_fern" and node_name ~= "default:junglegrass" then
 		return false
 	end
 
-	local below_name = minetest.get_node(vector.new(pos.x, pos.y - 1, pos.z)).name
-	if minetest.get_item_group(below_name, "soil") == 0 and minetest.get_item_group(below_name, "sand") == 0 then
+	local below_name = core.get_node(vector.new(pos.x, pos.y - 1, pos.z)).name
+	if core.get_item_group(below_name, "soil") == 0 and core.get_item_group(below_name, "sand") == 0 then
 		return false
 	end
 
-	local light = minetest.get_node_light(pos, 0.5)
+	local light = core.get_node_light(pos, 0.5)
 	if light <= 8 then
 		return false
 	end
@@ -32,7 +32,7 @@ end
 
 abstract_ferns.grow_giant_tree_fern = function(pos)
 	local pos_aux = {x = pos.x, y = pos.y + 1, z = pos.z}
-	local name = minetest.get_node(pos_aux).name
+	local name = core.get_node(pos_aux).name
 	if name ~= "air" and name ~= "ferns:sapling_giant_tree_fern"
 			and name ~= "default:junglegrass" then
 		return
@@ -82,16 +82,16 @@ abstract_ferns.grow_giant_tree_fern = function(pos)
 	local brk = false
 	for i = 1, size-3 do
 		pos_aux.y = pos.y + i
-		local nodename = minetest.get_node(pos_aux).name
+		local nodename = core.get_node(pos_aux).name
 		if not (nodename == "air" or (i == 1 and nodename == "ferns:sapling_giant_tree_fern")) then
 			brk = true
 			break
 		end
-		minetest.swap_node({x = pos.x, y = pos.y + i, z = pos.z}, {name="ferns:fern_trunk_big"})
+		core.swap_node({x = pos.x, y = pos.y + i, z = pos.z}, {name="ferns:fern_trunk_big"})
 	end
 	if not brk then
-		minetest.swap_node({x = pos.x, y = pos.y + size-2, z = pos.z}, {name="ferns:fern_trunk_big_top"})
-		minetest.swap_node({x = pos.x, y = pos.y + size-1, z = pos.z}, {name="ferns:tree_fern_leaves_giant"})
+		core.swap_node({x = pos.x, y = pos.y + size-2, z = pos.z}, {name="ferns:fern_trunk_big_top"})
+		core.swap_node({x = pos.x, y = pos.y + size-1, z = pos.z}, {name="ferns:tree_fern_leaves_giant"})
 
 		-- all the checking for air below is to prevent some ugly bugs (incomplete trunks of neighbouring trees), it's a bit slower, but worth the result
 
@@ -103,16 +103,16 @@ abstract_ferns.grow_giant_tree_fern = function(pos)
 			-- assert(#positions == 4)
 			-- add leaves so long as the destination nodes are air
 			for j = 1, 3 do
-				if minetest.get_node(positions[j]).name == "air" then
-					minetest.swap_node(positions[j], {name="ferns:tree_fern_leave_big"})
+				if core.get_node(positions[j]).name == "air" then
+					core.swap_node(positions[j], {name="ferns:tree_fern_leave_big"})
 				else
 					endpos = j
 					break
 				end
 			end
 			-- add the terminating leaf if required and possible
-			if endpos == 4 and minetest.get_node(positions[endpos]).name == "air" then
-				minetest.swap_node(positions[endpos], {name="ferns:tree_fern_leave_big_end", param2=rot})
+			if endpos == 4 and core.get_node(positions[endpos]).name == "air" then
+				core.swap_node(positions[endpos], {name="ferns:tree_fern_leave_big_end", param2=rot})
 			end
 		end
 	end
@@ -121,7 +121,7 @@ end
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN LEAVES
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:tree_fern_leaves_giant", {
+core.register_node("ferns:tree_fern_leaves_giant", {
 	description = S("Tree Fern Crown (Dicksonia)"),
 	drawtype = "plantlike",
 	visual_scale = math.sqrt(11),
@@ -164,7 +164,7 @@ minetest.register_node("ferns:tree_fern_leaves_giant", {
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN LEAVE PART
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:tree_fern_leave_big", {
+core.register_node("ferns:tree_fern_leave_big", {
 	description = S("Giant Tree Fern Leaves"),
 	drawtype = "raillike",
 	paramtype = "light",
@@ -181,11 +181,11 @@ minetest.register_node("ferns:tree_fern_leave_big", {
 	is_ground_content = false,
 	drop = "",
 	sounds = default.node_sound_leaves_defaults(),
-	after_destruct = function(pos,oldnode)
+	after_destruct = function(pos)
 		for _, d in pairs({{x=-1,z=0},{x=1,z=0},{x=0,z=-1},{x=0,z=1}}) do
-			local node = minetest.get_node({x=pos.x+d.x,y=pos.y+1,z=pos.z+d.z})
+			local node = core.get_node({x=pos.x+d.x,y=pos.y+1,z=pos.z+d.z})
 			if node.name == "ferns:tree_fern_leave_big" then
-				minetest.dig_node({x=pos.x+d.x,y=pos.y+1,z=pos.z+d.z})
+				core.dig_node({x=pos.x+d.x,y=pos.y+1,z=pos.z+d.z})
 			end
 		end
 	end,
@@ -194,7 +194,7 @@ minetest.register_node("ferns:tree_fern_leave_big", {
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN LEAVE END
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:tree_fern_leave_big_end", {
+core.register_node("ferns:tree_fern_leave_big_end", {
 	description = S("Giant Tree Fern Leave End"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -225,7 +225,7 @@ minetest.register_node("ferns:tree_fern_leave_big_end", {
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN TRUNK TOP
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:fern_trunk_big_top", {
+core.register_node("ferns:fern_trunk_big_top", {
 	description = S("Giant Fern Trunk"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -264,7 +264,7 @@ minetest.register_node("ferns:fern_trunk_big_top", {
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN TRUNK
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:fern_trunk_big", {
+core.register_node("ferns:fern_trunk_big", {
 	description = S("Giant Fern Trunk"),
 	drawtype = "nodebox",
 	paramtype = "light",
@@ -285,11 +285,11 @@ minetest.register_node("ferns:fern_trunk_big", {
 	groups = {tree=1,choppy=2,oddly_breakable_by_hand=2,flammable=3,wood=1},
 	is_ground_content = false,
 	sounds = default.node_sound_wood_defaults(),
-	after_destruct = function(pos,oldnode)
-        local node = minetest.get_node({x=pos.x,y=pos.y+1,z=pos.z})
+	after_destruct = function(pos)
+        local node = core.get_node({x=pos.x,y=pos.y+1,z=pos.z})
         if node.name == "ferns:fern_trunk_big" or node.name == "ferns:fern_trunk_big_top" then
-            minetest.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
-            minetest.add_item(pos,"ferns:fern_trunk_big")
+            core.dig_node({x=pos.x,y=pos.y+1,z=pos.z})
+            core.add_item(pos,"ferns:fern_trunk_big")
         end
     end,
 })
@@ -297,7 +297,7 @@ minetest.register_node("ferns:fern_trunk_big", {
 -----------------------------------------------------------------------------------------------
 -- GIANT TREE FERN SAPLING
 -----------------------------------------------------------------------------------------------
-minetest.register_node("ferns:sapling_giant_tree_fern", {
+core.register_node("ferns:sapling_giant_tree_fern", {
 	description = S("Giant Tree Fern Sapling"),
 	drawtype = "plantlike",
 	paramtype = "light",
@@ -313,11 +313,11 @@ minetest.register_node("ferns:sapling_giant_tree_fern", {
 })
 
 -- abm
-minetest.register_abm({
+core.register_abm({
 	nodenames = "ferns:sapling_giant_tree_fern",
 	interval = 1000,
 	chance = 4,
-	action = function(pos, node, _, _)
+	action = function(pos)
 		if abstract_ferns.can_grow_giant_tree_fern(pos) then
 			abstract_ferns.grow_giant_tree_fern({x = pos.x, y = pos.y-1, z = pos.z})
 		end
@@ -328,7 +328,7 @@ minetest.register_abm({
 -- GENERATE GIANT TREE FERN
 -----------------------------------------------------------------------------------------------
 
-minetest.register_decoration({
+core.register_decoration({
 	deco_type = "simple",
 	place_on = {"default:dirt_with_grass", "default:dirt_with_rainforest_litter", "default:sand", "default:desert_sand"},
 	sidelen = 16,
@@ -340,7 +340,7 @@ minetest.register_decoration({
 	decoration = "ferns:sapling_giant_tree_fern",
 })
 
-minetest.register_decoration({
+core.register_decoration({
 	deco_type = "simple",
 	place_on = {"default:sand"},
 	sidelen = 16,

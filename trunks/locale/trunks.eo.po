@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Twig"
+msgstr "Branĉeto"
+
+msgid "Moss"
+msgstr "Musko"
+
+msgid "Moss with Fungus"
+msgstr "Musko kun Fungo"
+
+msgid "Twigs Block"
+msgstr "Bloko de Branĉetoj"
+
+msgid "Twigs Slab"
+msgstr "Slabo"
+
+msgid "Twigs Roof"
+msgstr "Tegmento"
+
+msgid "Twigs Roof Corner 1"
+msgstr "Tegmentangulo 1 de Branĉetoj"
+
+msgid "Twigs Roof Corner 2"
+msgstr "Tegmentangulo 2 de Branĉetoj"
+
+msgid "@1 Root"
+msgstr "@1 Radiko"
+

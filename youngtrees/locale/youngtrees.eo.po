@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Young Bamboo Tree"
+msgstr "Juna Bambuarbo"
+
+msgid "Young Tree (top)"
+msgstr "Juna Arbo (supro)"
+
+msgid "Young Tree (middle)"
+msgstr "Juna Arbo (mezo)"
+
+msgid "Young Tree (bottom)"
+msgstr "Juna Arbo (malsupro)"
+

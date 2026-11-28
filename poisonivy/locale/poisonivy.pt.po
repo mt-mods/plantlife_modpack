@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Poison ivy (seedling)"
+msgstr "Hera venenosa (plantilha)"
+
+msgid "Poison ivy (sproutling)"
+msgstr "Hera venenosa (brotando)"
+
+msgid "Poison ivy (climbing plant)"
+msgstr "Hera venenosa (planta trepadeira)"
+
