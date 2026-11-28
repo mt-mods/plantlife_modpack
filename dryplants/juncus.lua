@@ -1,20 +1,6 @@
 -- support for i18n
 local S = core.get_translator("dryplants")
 
-local function grow_juncus(pos)
-	local juncus_type = math.random(2,3)
-	local right_here = {x=pos.x, y=pos.y+1, z=pos.z}
-
-	local nodename = core.get_node(right_here).name
-	if nodename == "air" or nodename == "default:junglegrass" then
-		if juncus_type == 2 then
-			core.swap_node(right_here, {name="dryplants:juncus_02"})
-		else
-			core.swap_node(right_here, {name="dryplants:juncus"})
-		end
-	end
-end
-
 core.register_node("dryplants:juncus", {
 	description = S("Juncus"),
 	drawtype = "plantlike",
@@ -128,29 +114,11 @@ core.register_decoration({
 	num_spawn_by = 1
 })
 
-local did, did2
 core.register_on_mods_loaded(function()
-	did = core.get_decoration_id("dryplants:juncus_water")
-	did2 = core.get_decoration_id("dryplants:juncus_beach")
-	core.set_gen_notify("decoration", {did, did2})
+	core.set_gen_notify("decoration", {
+		core.get_decoration_id("dryplants:juncus_water"),
+		core.get_decoration_id("dryplants:juncus_beach"),
+	})
 end)
 
-core.register_on_generated(function()
-	local g = core.get_mapgen_object("gennotify")
-	local locations = {}
-
-	local deco_locations_1 = g["decoration#" .. did] or {}
-	local deco_locations_2 = g["decoration#" .. did2] or {}
-
-	for _, pos in pairs(deco_locations_1) do
-		locations[#locations+1] = pos
-	end
-	for _, pos in pairs(deco_locations_2) do
-		locations[#locations+1] = pos
-	end
-
-	if #locations == 0 then return end
-	for _, pos in ipairs(locations) do
-		grow_juncus(pos)
-	end
-end)
+-- placement happens in the mapgen environment (mapgen.lua)

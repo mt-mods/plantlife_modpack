@@ -14,65 +14,12 @@ local S = core.get_translator("dryplants")
 -- REEDMACE SHAPES
 -----------------------------------------------------------------------------------------------
 
-local function grow_reedmace(pos)
-	local size = math.random(1,3)
-	local spikes = math.random(1,3)
-	local pos_01 = {x = pos.x, y = pos.y + 1, z = pos.z}
-	local pos_02 = {x = pos.x, y = pos.y + 2, z = pos.z}
-	local pos_03 = {x = pos.x, y = pos.y + 3, z = pos.z}
-
-	local nodename = core.get_node(pos_01).name
-	if nodename == "air"  -- bug fix
-	or nodename == "dryplants:reedmace_sapling" then
-		-- limit the height to the free space above
-		if core.get_node(pos_02).name ~= "air" then
-			size = 1
-		elseif core.get_node(pos_03).name ~= "air" then
-			size = 2
-		end
-		if size == 1 then
-			core.swap_node(pos_01, {name="dryplants:reedmace_top"})
-		elseif size == 2 then
-			core.swap_node(pos_01, {name="dryplants:reedmace_height_2"})
-		elseif size == 3 then
-			if spikes == 1 then
-				core.swap_node(pos_01, {name="dryplants:reedmace_height_3_spikes"})
-			else
-				core.swap_node(pos_01, {name="dryplants:reedmace_height_3"})
-			end
-		end
-	end
-end
+local P = dofile(core.get_modpath("dryplants") .. "/placement.lua")
+local grow_reedmace = P.grow_reedmace
 
 local function grow_reedmace_water(pos)
-	local size = math.random(1,3)
-	local spikes = math.random(1,3)
-	local pos_01 = {x = pos.x, y = pos.y + 1, z = pos.z}
-	local pos_02 = {x = pos.x, y = pos.y + 2, z = pos.z}
-	local pos_03 = {x = pos.x, y = pos.y + 3, z = pos.z}
-	local pos_04 = {x = pos.x, y = pos.y + 4, z = pos.z}
-
-	core.add_entity(pos_01, "dryplants:reedmace_water_entity")
-
-	if core.get_node(pos_02).name == "air" then -- bug fix
-		-- limit the height to the free space above
-		if core.get_node(pos_03).name ~= "air" then
-			size = 1
-		elseif core.get_node(pos_04).name ~= "air" then
-			size = 2
-		end
-		if size == 1 then
-			core.swap_node(pos_02, {name="dryplants:reedmace_top"})
-		elseif size == 2 then
-			core.swap_node(pos_02, {name="dryplants:reedmace_height_2"})
-		elseif size == 3 then
-			if spikes == 1 then
-				core.swap_node(pos_02, {name="dryplants:reedmace_height_3_spikes"})
-			else
-				core.swap_node(pos_02, {name="dryplants:reedmace_height_3"})
-			end
-		end
-	end
+	core.add_entity({x = pos.x, y = pos.y + 1, z = pos.z}, "dryplants:reedmace_water_entity")
+	P.grow_reedmace_water_nodes(pos)
 end
 
 abstract_dryplants.grow_reedmace = grow_reedmace -- compatibility
@@ -409,46 +356,22 @@ core.register_decoration({
 	num_spawn_by = 1
 })
 
-local did, did2, did3
 core.register_on_mods_loaded(function()
-	did = core.get_decoration_id("dryplants:reedmace_swamp")
-	did2 = core.get_decoration_id("dryplants:reedmace_water")
-	did3 = core.get_decoration_id("dryplants:reedmace_beach")
-	core.set_gen_notify("decoration", {did, did2, did3})
+	core.set_gen_notify({decoration = true, custom = true}, {
+		core.get_decoration_id("dryplants:reedmace_swamp"),
+		core.get_decoration_id("dryplants:reedmace_water"),
+		core.get_decoration_id("dryplants:reedmace_beach"),
+	}, {"dryplants:reedmace_water"})
 end)
 
+-- Reedmace is placed in the mapgen environment (mapgen.lua). Entities can only
+-- be added here, so it hands back the positions for the water reedmace.
 core.register_on_generated(function()
 	local g = core.get_mapgen_object("gennotify")
-	local locations = {}
-
-	local deco_locations_1 = g["decoration#" .. did] or {}
-	local deco_locations_3 = g["decoration#" .. did3] or {}
-
-	for _, pos in pairs(deco_locations_1) do
-		locations[#locations+1] = pos
-	end
-	for _, pos in pairs(deco_locations_3) do
-		locations[#locations+1] = pos
-	end
-
-	if #locations == 0 then return end
-	for _, pos in ipairs(locations) do
-		grow_reedmace(pos)
-	end
-end)
-
-core.register_on_generated(function()
-	local g = core.get_mapgen_object("gennotify")
-	local locations = {}
-
-	local deco_locations_2 = g["decoration#" .. did2] or {}
-
-	for _, pos in pairs(deco_locations_2) do
-		locations[#locations+1] = pos
-	end
-
-	if #locations == 0 then return end
-	for _, pos in ipairs(locations) do
-		grow_reedmace_water(pos)
+	local positions = g.custom and g.custom["dryplants:reedmace_water"]
+	if positions then
+		for _, pos in ipairs(positions) do
+			core.add_entity(pos, "dryplants:reedmace_water_entity")
+		end
 	end
 end)

@@ -424,6 +424,13 @@ core.register_lbm({
 	run_at_every_load = true,
 	nodenames = {"trunks:moss", "trunks:moss_fungus"},
 	action = function(pos, node)
+		-- "trunks:moss" and "trunks:moss_fungus" are aliases of the current
+		-- "*_0" moss nodes, so this LBM also sees moss that is already
+		-- wallmounted (param2 0-5). Converting those again would knock them off
+		-- their trunk, so only touch param2 values that can only be facedir.
+		if node.param2 <= 5 then
+			return
+		end
 		local basedir = math.floor(node.param2 / 4)
 		local rot = node.param2 % 4
 		local newname = node.name == "trunks:moss_fungus" and "trunks:moss_with_fungus" or "trunks:moss_plain"

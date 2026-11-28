@@ -1,6 +1,8 @@
 -- support for i18n
 local S = core.get_translator("youngtrees")
 
+local P = dofile(core.get_modpath("youngtrees") .. "/placement.lua")
+
 local youngtree_rarity = core.settings:get("youngtrees.youngtree_rarity") or 0.0005
 
 core.register_node("youngtrees:bamboo", {
@@ -76,26 +78,7 @@ core.register_node("youngtrees:youngtree_bottom", {
 		fixed = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3}
 	},
 	on_timer = function(pos)
-		local function validateNode(node)
-			if not core.registered_nodes[node.name] or core.registered_nodes[node.name].drawtype ~= "airlike" then
-				return false
-			end
-			return true
-		end
-
-		local onePos, twoPos = vector.new(pos.x, pos.y+1, pos.z), vector.new(pos.x, pos.y+2, pos.z)
-		local oneAbove, twoAbove = core.get_node_or_nil(onePos), core.get_node_or_nil(twoPos)
-        if not oneAbove or not twoAbove or not validateNode(oneAbove) or not validateNode(twoAbove) then
-			core.swap_node(pos, {name="air"})
-            return
-		end
-
-		if math.random() > 0.5 then
-			core.set_node(onePos, {name="youngtrees:youngtree_top"})
-		else
-			core.set_node(onePos, {name="youngtrees:youngtree_middle"})
-			core.set_node(twoPos, {name="youngtrees:youngtree_top"})
-		end
+		P.grow(pos, core.get_node_or_nil)
 	end,
 	groups = {snappy=3,flammable=2,attached_node=1},
 	sounds = default.node_sound_leaves_defaults(),
@@ -122,28 +105,9 @@ core.register_decoration({
 	flags = "all_floors",
 })
 
---[[
-	this is purposefully wrapped in a on mods loaded callback to that it gets the proper ids
-	if other mods clear the registered decorations
-]]
-local did
 core.register_on_mods_loaded(function()
-	did = core.get_decoration_id("youngtrees:youngtree")
-	core.set_gen_notify("decoration", {did})
+	core.set_gen_notify("decoration", {core.get_decoration_id("youngtrees:youngtree")})
 end)
 
-core.register_on_generated(function()
-    local g = core.get_mapgen_object("gennotify")
-    local locations = {}
-
-	local deco_locations = g["decoration#" .. did] or {}
-	for _, pos in pairs(deco_locations) do
-		locations[#locations+1] = pos
-	end
-
-    if #locations == 0 then return end
-    for _, pos in ipairs(locations) do
-        local timer = core.get_node_timer({x=pos.x, y=pos.y+1, z=pos.z})
-        timer:start(0)
-    end
-end)
+-- young trees are grown right away in the mapgen environment
+core.register_mapgen_script(core.get_modpath("youngtrees") .. "/mapgen.lua")

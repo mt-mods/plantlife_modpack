@@ -10,6 +10,9 @@ dofile(core.get_modpath("dryplants").."/reedmace.lua")
 dofile(core.get_modpath("dryplants").."/juncus.lua")
 dofile(core.get_modpath("dryplants").."/moregrass.lua")
 
+-- worldgen placement for reedmace and juncus
+core.register_mapgen_script(core.get_modpath("dryplants").."/mapgen.lua")
+
 --dofile(minetest.get_modpath("dryplants").."/meadowvariation.lua")
 
 -----------------------------------------------------------------------------------------------

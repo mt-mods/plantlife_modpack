@@ -24,24 +24,8 @@ local growth_max = tonumber(core.settings:get("vines_growth_max")) or 360
 -- support for i18n
 local S = core.get_translator("vines")
 
-local dids = {}
-local spawn_funcs = {}
-
-local function find_open_side(pos) -- copied from biome_lib
-	if core.get_node({ x=pos.x-1, y=pos.y, z=pos.z }).name == "air" then
-		return {newpos = { x=pos.x-1, y=pos.y, z=pos.z }, facedir = 2}
-	end
-	if core.get_node({ x=pos.x+1, y=pos.y, z=pos.z }).name == "air" then
-		return {newpos = { x=pos.x+1, y=pos.y, z=pos.z }, facedir = 3}
-	end
-	if core.get_node({ x=pos.x, y=pos.y, z=pos.z-1 }).name == "air" then
-		return {newpos = { x=pos.x, y=pos.y, z=pos.z-1 }, facedir = 4}
-	end
-	if core.get_node({ x=pos.x, y=pos.y, z=pos.z+1 }).name == "air" then
-		return {newpos = { x=pos.x, y=pos.y, z=pos.z+1 }, facedir = 5}
-	end
-	return nil
-end
+-- spawn settings per vine, read by the mapgen environment (mapgen.lua)
+local spawn_defs = {}
 
 -- ITEMS
 
@@ -111,40 +95,6 @@ vines.register_vine = function( name, defs, def )
 	local vine_name_middle = 'vines:' .. name .. '_middle'
 	local vine_image_end = "vines_" .. name .. "_end.png"
 	local vine_image_middle = "vines_" .. name .. "_middle.png"
-
-	local spawn_plants = function(pos)
-		local param2 = 0
-
-		if def.spawn_on_bottom then -- spawn under e.g. leaves
-			local newpos = vector.new(pos.x, pos.y - 1, pos.z)
-			if core.get_node(pos).name ~= "air" and core.get_node(newpos).name == "air" then
-				-- (1) prevent floating vines; (2) is there even space?
-				pos = newpos
-			else
-				return
-			end
-		elseif def.spawn_on_side then
-			local onside = find_open_side(pos)
-			if onside then
-				pos = onside.newpos
-				param2 = onside.facedir
-			else
-				return
-			end
-		end
-
-		local max_length = math.random(defs.average_length)
-		local current_length = 1
-		-- print("Generate " .. name .. " at " .. minetest.pos_to_string(pos))
-		if core.get_node({ x=pos.x, y=pos.y - 1, z=pos.z }).name == 'air' then
-			while core.get_node({ x=pos.x, y=pos.y - 1, z=pos.z }).name == 'air' and current_length < max_length do
-				core.set_node(pos, { name = vine_name_middle, param2 = param2 })
-				pos.y = pos.y - 1
-				current_length = current_length + 1
-			end
-			core.set_node(pos, { name = vine_name_end, param2 = param2 })
-		end
-	end
 
 	local selection_box = {type = "wallmounted",}
 	local drawtype = 'signlike'
@@ -245,33 +195,37 @@ vines.register_vine = function( name, defs, def )
 		deco_type = "simple",
 		flags = "all_floors, all_ceilings"
 	})
-	dids[#dids + 1] = {name = name, spawn_func = spawn_plants}
+	spawn_defs[#spawn_defs + 1] = {
+		name = name,
+		average_length = defs.average_length,
+		spawn_on_bottom = def.spawn_on_bottom,
+		spawn_on_side = def.spawn_on_side,
+	}
+	core.ipc_set("vines:spawn_defs", spawn_defs)
 end
 
 core.register_on_mods_loaded(function()
-	for idx, def in ipairs(dids) do
-		local did = core.get_decoration_id("vines:" .. def.name)
-		dids[idx] = did
-		spawn_funcs[did] = def.spawn_func
+	local ids = {}
+	for _, def in ipairs(spawn_defs) do
+		ids[#ids + 1] = core.get_decoration_id("vines:" .. def.name)
 	end
-
-	core.set_gen_notify("decoration", dids)
+	core.set_gen_notify({decoration = true, custom = true}, ids, {"vines:ends"})
 end)
 
+-- Vines are placed in the mapgen environment (mapgen.lua), where on_construct
+-- doesn't run, so start the growth timers of the vine ends here.
 core.register_on_generated(function()
 	local g = core.get_mapgen_object("gennotify")
-
-	for _, did in ipairs(dids) do
-		local deco_locations = g["decoration#" .. did]
-
-		if deco_locations then
-			local func = spawn_funcs[did]
-			for _, pos in pairs(deco_locations) do
-				func(pos)
-			end
+	local ends = g.custom and g.custom["vines:ends"]
+	if ends then
+		for _, pos in ipairs(ends) do
+			core.get_node_timer(pos):start(math.random(growth_min, growth_max))
 		end
 	end
 end)
+
+-- placement runs in the mapgen environment
+core.register_mapgen_script(core.get_modpath("vines") .. "/mapgen.lua")
 
 -- ALIASES
 
